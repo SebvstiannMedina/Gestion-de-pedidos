@@ -1,0 +1,873 @@
+/* ============================================
+   ESTILOS GENERALES - EMPRESA DE VIDRIOS
+   PALETA: Blanco + Negro + Azul Acero + Toques de Plata
+   ============================================ */
+
+/* ============================================
+   1. RESETEO GENERAL
+   ============================================ */
+/* Elimina todos los márgenes y paddings por defecto de todos los elementos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Hace que el ancho incluya padding y borde */
+}
+
+/* ============================================
+   2. ESTILOS DEL CUERPO (BODY)
+   ============================================ */
+body {
+    /* Fondo con tres gradientes radiales que crean un efecto de luz */
+    background-image: radial-gradient(ellipse 110% 70% at 0% -5%, rgba(0, 175, 242, 0.2), transparent 58%), 
+                      radial-gradient(ellipse 90% 60% at 100% 10%, rgba(255, 187, 0, 0.17), transparent 52%), 
+                      radial-gradient(ellipse 95% 55% at 50% 105%, rgba(0, 175, 242, 0.1), transparent 58%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente principal */
+    min-height: 100vh; /* Ocupa al menos el 100% de la altura de la pantalla */
+    padding: 20px 0; /* Espacio de 20px arriba y abajo */
+}
+
+/* ============================================
+   3. CONTENEDOR PRINCIPAL
+   ============================================ */
+.container {
+    max-width: 1400px; /* Ancho máximo del contenido (no se estira más allá) */
+    padding-left: 20px; /* Espacio de 20px a la izquierda */
+    padding-right: 20px; /* Espacio de 20px a la derecha */
+}
+
+/* ============================================
+   4. BARRA DE NAVEGACIÓN (NAVBAR)
+   ============================================ */
+.navbar {
+    margin: 0 !important; /* Elimina cualquier margen externo */
+    padding: 8px 0 !important; /* Espacio interno de 8px arriba/abajo, 0 a los lados */
+    background: transparent !important; /* Sin fondo (transparente) */
+    border: none !important; /* Sin borde */
+    border-radius: 0 !important; /* Sin bordes redondeados */
+    box-shadow: none !important; /* Sin sombra */
+}
+
+/* Contenedor interno del navbar: eliminamos el padding lateral */
+.navbar .container-fluid {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* ============================================
+   5. LOGO ARQUETIPO
+   ============================================ */
+/* Contenedor del logo */
+.navbar-brand {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Imagen del logo */
+.navbar-brand img {
+    height: 45px; /* Alto fijo de 45px */
+    width: auto; /* El ancho se ajusta automáticamente manteniendo proporción */
+    background: transparent !important; /* Sin fondo */
+    padding: 0 !important; /* Sin espacio interno */
+    border-radius: 0 !important; /* Sin bordes redondeados */
+    box-shadow: none !important; /* Sin sombra */
+    transition: transform 0.25s ease !important; /* Cuando crezca, lo hará suavemente */
+    object-fit: contain; /* La imagen se ajusta sin deformarse */
+}
+
+/* Efecto al pasar el mouse sobre el logo */
+.navbar-brand img:hover {
+    transform: scale(1.05); /* El logo crece un 5% */
+}
+
+/* ============================================
+   6. ELEMENTOS DEL NAVBAR (USUARIO + BOTONES)
+   ============================================ */
+.navbar-nav {
+    align-items: center; /* Centra verticalmente los elementos */
+    gap: 16px; /* Espacio de 16px entre cada elemento */
+}
+
+/* ============================================
+   7. NOMBRE DE USUARIO CONECTADO
+   ============================================ */
+.navbar-text {
+    font-weight: 600; /* Texto semi-negrita */
+    color: #1a1a2e !important; /* Color azul oscuro */
+    padding: 6px 16px; /* Espacio interno de 6px arriba/abajo, 16px a los lados */
+    font-size: 0.95rem; /* Tamaño de fuente (ligeramente más pequeño) */
+    display: flex; /* Organiza icono y texto en fila */
+    align-items: center; /* Centra verticalmente */
+    gap: 8px; /* Espacio de 8px entre icono y texto */
+}
+
+/* Icono del usuario (persona) */
+.navbar-text i {
+    font-size: 1rem; /* Tamaño del icono */
+    color: #0f3460; /* Color azul acero */
+}
+
+/* ============================================
+   8. BOTÓN CERRAR SESIÓN
+   ============================================ */
+.btn-cerrar {
+    font-weight: 600 !important; /* Texto semi-negrita */
+    color: #1a1a2e !important; /* Color azul oscuro */
+    align-items: center !important; /* Centra verticalmente */
+    padding: 6px 16px; /* Espacio interno */
+    border-radius: 8px; /* Bordes ligeramente redondeados */
+    transition: all 0.25s ease; /* Cambios suaves */
+    text-decoration: none !important; /* Sin subrayado */
+    background: transparent !important; /* Sin fondo */
+}
+
+/* Efecto al pasar el mouse sobre "Cerrar Sesión" */
+.btn-cerrar:hover {
+    color: #fff !important; /* Texto blanco */
+    background: #1a1a2e !important; /* Fondo azul oscuro */
+    transform: translateY(-1px); /* Sube 1px (efecto flotante) */
+    box-shadow: 0 4px 12px rgba(26, 26, 26, 0.15); /* Sombra para dar profundidad */
+}
+
+/* Icono dentro del botón "Cerrar Sesión" */
+.btn-cerrar i {
+    font-size: 0.9rem; /* Tamaño del icono */
+    transition: transform 0.2s ease; /* Movimiento suave */
+}
+
+/* Efecto al pasar el mouse sobre el icono de "Cerrar Sesión" */
+.btn-cerrar:hover i {
+    transform: translateX(2px); /* El icono se mueve 2px a la derecha */
+}
+
+/* ============================================
+   9. BOTÓN ADMIN (PANEL DE ADMINISTRACIÓN)
+   ============================================ */
+.btn-admin {
+    color: #1a1a2e !important; /* Color azul oscuro */
+    padding: 6px 10px !important; /* Espacio interno reducido (solo para el icono) */
+    border-radius: 8px !important; /* Bordes ligeramente redondeados */
+    transition: all 0.25s ease !important; /* Cambios suaves */
+    background: transparent !important; /* Sin fondo */
+    font-size: 1.1rem; /* Tamaño de fuente más grande para el icono */
+}
+
+/* Efecto al pasar el mouse sobre el botón Admin */
+.btn-admin:hover {
+    background: #1a1a2e !important; /* Fondo azul oscuro */
+    color: white !important; /* Texto blanco */
+    transform: translateY(-1px); /* Sube 1px (efecto flotante) */
+    box-shadow: 0 4px 12px rgba(26, 26, 46, 0.15); /* Sombra para dar profundidad */
+}
+
+/* ============================================
+   10. TARJETA PRINCIPAL (CARD)
+   ============================================ */
+.card {
+    border: none; /* Sin borde */
+    border-radius: 20px; /* Bordes redondeados */
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.06); /* Sombra sutil */
+    overflow: hidden; /* Oculta todo lo que sobresalga */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Cambios suaves */
+    background: #ffffff; /* Fondo blanco */
+}
+
+/* Efecto al pasar el mouse sobre la tarjeta */
+.card:hover {
+    box-shadow: 0 15px 60px rgba(0, 0, 0, 0.08); /* Sombra más pronunciada */
+}
+
+/* ============================================
+   11. CABECERA DE LA TARJETA (CARD HEADER)
+   ============================================ */
+.card-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); /* Gradiente azul oscuro */
+    color: white; /* Texto blanco */
+    padding: 22px 28px; /* Espacio interno generoso */
+    border: none; /* Sin borde */
+    border-radius: 20px 20px 0 0 !important; /* Bordes redondeados solo arriba */
+    border-bottom: 3px solid rgba(255, 255, 255, 0.06); /* Línea sutil abajo */
+    position: relative; /* Para posicionar el círculo decorativo */
+    overflow: hidden; /* Oculta lo que sobresalga */
+}
+
+/* Círculo decorativo en la esquina superior derecha del header */
+.card-header::before {
+    content: ''; /* Elemento vacío decorativo */
+    position: absolute; /* Posicionado absolutamente */
+    top: -50%; /* Mitad arriba de la tarjeta */
+    right: -20%; /* 20% a la derecha */
+    width: 200px; /* Ancho del círculo */
+    height: 200px; /* Alto del círculo */
+    background: rgba(255, 255, 255, 0.02); /* Casi transparente */
+    border-radius: 50%; /* Forma circular */
+}
+
+/* Título del header ("Nuevo Pedido", "Panel de Administración") */
+.card-header h4 {
+    font-weight: 700; /* Texto en negrita */
+    letter-spacing: 0.5px; /* Espacio extra entre letras */
+    margin: 0; /* Sin margen */
+    font-size: 1.3rem; /* Tamaño de fuente */
+    position: relative; /* Para que esté por encima del círculo decorativo */
+    z-index: 1; /* Por encima del círculo */
+}
+
+/* Icono dentro del título del header */
+.card-header h4 i {
+    color: #64b5f6; /* Color azul claro */
+    margin-right: 12px; /* Espacio a la derecha del icono */
+}
+
+/* ============================================
+   12. CUERPO DE LA TARJETA (CARD BODY)
+   ============================================ */
+.card-body {
+    background: #ffffff; /* Fondo blanco */
+    padding: 35px !important; /* Espacio interno grande */
+}
+
+/* ============================================
+   13. TÍTULOS DE SECCIONES (h5)
+   ============================================ */
+h5 {
+    font-weight: 700; /* Texto en negrita */
+    font-size: 1.1rem; /* Tamaño de fuente */
+    letter-spacing: 0.3px; /* Espacio extra entre letras */
+    padding-bottom: 10px; /* Espacio abajo para la línea decorativa */
+    border-bottom: 3px solid rgba(26, 26, 46, 0.06); /* Línea decorativa sutil */
+    display: flex; /* Organiza icono y texto en fila */
+    align-items: center; /* Centra verticalmente */
+    gap: 10px; /* Espacio entre icono y texto */
+    color: #1a1a2e; /* Color azul oscuro */
+}
+
+/* Icono dentro del título de sección */
+h5 i {
+    font-size: 1.2rem; /* Tamaño del icono */
+    color: #0f3460; /* Color azul acero */
+}
+
+/* ============================================
+   14. ETIQUETAS DE FORMULARIO
+   ============================================ */
+.form-label {
+    font-weight: 600; /* Texto semi-negrita */
+    font-size: 0.85rem; /* Tamaño pequeño pero legible */
+    color: #1a1a2e; /* Color azul oscuro */
+    margin-bottom: 6px; /* Espacio entre etiqueta y campo */
+    letter-spacing: 0.3px; /* Espacio extra entre letras */
+}
+
+/* Asterisco rojo para campos obligatorios */
+.required-field::after {
+    content: " *"; /* Agrega un asterisco después del texto */
+    color: #c62828; /* Color rojo */
+    font-weight: 700; /* Negrita */
+}
+
+/* ============================================
+   15. CAMPOS DE FORMULARIO (INPUTS, SELECTS)
+   ============================================ */
+.form-control,
+.form-select {
+    border: 2px solid #e8edf3; /* Borde gris claro */
+    border-radius: 12px; /* Bordes redondeados */
+    padding: 11px 16px; /* Espacio interno */
+    font-size: 0.95rem; /* Tamaño de fuente */
+    transition: all 0.3s ease; /* Cambios suaves */
+    background: #fafbfc; /* Fondo gris muy claro */
+    color: #1a1a2e; /* Color azul oscuro */
+}
+
+/* Efecto al hacer clic (focus) en un campo */
+.form-control:focus,
+.form-select:focus {
+    border-color: #0f3460; /* Borde azul acero */
+    box-shadow: 0 0 0 4px rgba(15, 52, 96, 0.08); /* Resplandor sutil */
+    background: #ffffff; /* Fondo blanco */
+}
+
+/* Efecto al pasar el mouse sobre un campo */
+.form-control:hover,
+.form-select:hover {
+    border-color: #64b5f6; /* Borde azul claro */
+    background: #ffffff; /* Fondo blanco */
+}
+
+/* Texto de placeholder (ej: "Ej: 12345") */
+.form-control::placeholder {
+    color: #aab7c4; /* Color gris claro */
+    font-weight: 300; /* Texto fino */
+}
+
+/* ============================================
+   16. CHECKBOXES
+   ============================================ */
+.form-check-input {
+    width: 1.2rem; /* Ancho */
+    height: 1.2rem; /* Alto */
+    border: 2px solid #c5d0db; /* Borde gris */
+    border-radius: 6px; /* Bordes ligeramente redondeados */
+    cursor: pointer; /* Cursor de mano al pasar */
+    transition: all 0.2s ease; /* Cambios suaves */
+}
+
+/* Checkbox marcado */
+.form-check-input:checked {
+    background-color: #0f3460; /* Fondo azul acero */
+    border-color: #0f3460; /* Borde azul acero */
+}
+
+/* Checkbox al recibir foco */
+.form-check-input:focus {
+    box-shadow: 0 0 0 4px rgba(15, 52, 96, 0.12); /* Resplandor sutil */
+    border-color: #0f3460; /* Borde azul acero */
+}
+
+/* ============================================
+   17. AUTOCOMPLETADO (SUGERENCIAS)
+   ============================================ */
+/* Contenedor de sugerencias (aparece debajo del campo) */
+.sugerencias {
+    position: absolute; /* Se posiciona encima de otros elementos */
+    top: 100%; /* Justo debajo del campo */
+    left: 0; /* Alineado a la izquierda */
+    right: 0; /* Alineado a la derecha */
+    background: white; /* Fondo blanco */
+    border: 2px solid #0f3460; /* Borde azul acero */
+    border-top: none; /* Sin borde superior */
+    border-radius: 0 0 12px 12px; /* Bordes redondeados solo abajo */
+    max-height: 220px; /* Altura máxima (si excede, aparece scroll) */
+    overflow-y: auto; /* Scroll vertical si es necesario */
+    z-index: 1000; /* Por encima de todo */
+    display: none; /* Oculto por defecto */
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08); /* Sombra */
+    margin-top: 2px; /* Espacio pequeño entre el campo y el cuadro */
+}
+
+/* Cada ítem de sugerencia */
+.sugerencia-item {
+    padding: 12px 18px; /* Espacio interno */
+    cursor: pointer; /* Cursor de mano */
+    transition: all 0.2s ease; /* Cambios suaves */
+    border-bottom: 1px solid #f0f4f8; /* Línea separadora */
+    display: flex; /* Organiza nombre y RUT en fila */
+    align-items: center; /* Centra verticalmente */
+    justify-content: space-between; /* Nombre a la izquierda, RUT a la derecha */
+}
+
+/* Efecto al pasar el mouse sobre una sugerencia */
+.sugerencia-item:hover {
+    background: #f0f5fa; /* Fondo gris suave */
+    padding-left: 24px; /* Se desplaza ligeramente a la derecha */
+}
+
+/* Nombre del cliente en la sugerencia */
+.sugerencia-item strong {
+    color: #1a1a2e; /* Color azul oscuro */
+    font-weight: 600; /* Semi-negrita */
+}
+
+/* RUT del cliente en la sugerencia */
+.sugerencia-item small {
+    color: #7f8c8d; /* Color gris */
+}
+
+/* ============================================
+   18. UPLOAD DE ARCHIVOS
+   ============================================ */
+/* Contenedor del área de subida de archivos */
+.file-upload-wrapper {
+    position: relative; /* Para posicionar el input de archivo encima */
+    border: 2px dashed #d0d7e2; /* Borde punteado (indica que se puede arrastrar) */
+    border-radius: 14px; /* Bordes redondeados */
+    padding: 25px 20px; /* Espacio interno */
+    text-align: center; /* Texto centrado */
+    transition: all 0.3s ease; /* Cambios suaves */
+    background: #fafbfc; /* Fondo gris muy claro */
+    cursor: pointer; /* Cursor de mano */
+}
+
+/* Efecto al pasar el mouse sobre el área de subida */
+.file-upload-wrapper:hover {
+    border-color: #0f3460; /* Borde azul acero */
+    background: #f0f5fa; /* Fondo gris suave */
+    transform: translateY(-2px); /* Sube 2px (efecto flotante) */
+    box-shadow: 0 4px 25px rgba(15, 52, 96, 0.06); /* Sombra sutil */
+}
+
+/* Efecto cuando se arrastra un archivo sobre el área */
+.file-upload-wrapper.dragover {
+    border-color: #0f3460; /* Borde azul acero */
+    background: #e8edf5; /* Fondo gris más oscuro */
+    transform: scale(1.02); /* Crece un 2% */
+}
+
+/* Input de archivo (está oculto detrás del diseño) */
+.file-upload-wrapper input[type="file"] {
+    position: absolute; /* Encima del contenedor */
+    top: 0; /* Esquina superior */
+    left: 0; /* Esquina izquierda */
+    width: 100%; /* Ocupa todo el ancho */
+    height: 100%; /* Ocupa todo el alto */
+    opacity: 0; /* Invisible */
+    cursor: pointer; /* Cursor de mano */
+}
+
+/* Etiqueta del área de subida (el diseño visible) */
+.file-upload-label {
+    pointer-events: none; /* El clic pasa al input de archivo */
+}
+
+/* Icono dentro del área de subida */
+.file-upload-label i {
+    display: block; /* En su propia línea */
+    margin-bottom: 10px; /* Espacio abajo */
+    font-size: 2.8rem; /* Tamaño grande */
+    color: #0f3460; /* Color azul acero */
+    transition: all 0.3s ease; /* Cambios suaves */
+}
+
+/* Efecto al pasar el mouse sobre el icono de subida */
+.file-upload-wrapper:hover .file-upload-label i {
+    transform: scale(1.08); /* Crece un 8% */
+}
+
+/* Nombre del archivo seleccionado */
+.file-name {
+    margin-top: 10px; /* Espacio arriba */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    font-weight: 500; /* Peso medio */
+    color: #0f3460; /* Color azul acero */
+    min-height: 20px; /* Altura mínima */
+    background: #e8edf5; /* Fondo gris suave */
+    padding: 4px 16px; /* Espacio interno */
+    border-radius: 20px; /* Bordes redondeados (como una etiqueta) */
+    display: inline-block; /* Solo ocupa el espacio de su contenido */
+    border: 1px solid #b0c4de; /* Borde gris azulado */
+}
+
+/* ============================================
+   19. BOTONES - BASE
+   ============================================ */
+.btn {
+    border-radius: 8px; /* Bordes ligeramente redondeados */
+    padding: 12px 30px; /* Espacio interno cómodo */
+    font-weight: 700; /* Texto en negrita */
+    font-size: 0.9rem; /* Tamaño de fuente */
+    letter-spacing: 0.5px; /* Espacio extra entre letras */
+    transition: all 0.3s ease; /* Cambios suaves */
+    border: none; /* Sin borde */
+    position: relative; /* Para el efecto de onda */
+    overflow: hidden; /* Oculta el exceso del efecto de onda */
+    text-transform: uppercase; /* Texto en mayúsculas */
+}
+
+/* ============================================
+   20. EFECTO DE ONDA AL HACER CLIC
+   ============================================ */
+.btn::after {
+    content: ''; /* Elemento decorativo */
+    position: absolute; /* Posicionado absolutamente */
+    top: 50%; /* Centro vertical */
+    left: 50%; /* Centro horizontal */
+    width: 0; /* Comienza invisible */
+    height: 0; /* Comienza invisible */
+    border-radius: 50%; /* Forma circular */
+    background: rgba(255, 255, 255, 0.15); /* Casi transparente */
+    transform: translate(-50%, -50%); /* Centrado exacto */
+    transition: width 0.6s, height 0.6s; /* Cuando crezca, será suave */
+}
+
+/* Al hacer clic, la onda se expande */
+.btn:active::after {
+    width: 350px; /* Se expande */
+    height: 350px; /* Se expande */
+}
+
+/* ============================================
+   21. BOTÓN PRIMARIO (GUARDAR PEDIDO)
+   ============================================ */
+.btn-primary {
+    background: #1a1a2e; /* Fondo azul oscuro */
+    color: white; /* Texto blanco */
+}
+
+.btn-primary:hover {
+    background: #0f3460; /* Fondo azul acero */
+    color: white; /* Texto blanco */
+    transform: translateY(-2px); /* Sube 2px (efecto flotante) */
+    box-shadow: 0 6px 20px rgba(15, 52, 96, 0.3); /* Sombra */
+}
+
+/* ============================================
+   22. BOTÓN SECUNDARIO (LIMPIAR)
+   ============================================ */
+.btn-secondary {
+    background: #6c757d; /* Fondo gris */
+    color: white; /* Texto blanco */
+}
+
+.btn-secondary:hover {
+    background: #5a6268; /* Fondo gris más oscuro */
+    color: white; /* Texto blanco */
+    transform: translateY(-2px); /* Sube 2px (efecto flotante) */
+    box-shadow: 0 6px 20px rgba(108, 117, 125, 0.3); /* Sombra */
+}
+
+/* ============================================
+   23. BOTÓN INFORMACIÓN (GESTIONAR CLIENTES)
+   ============================================ */
+.btn-info {
+    background: #0f3460; /* Fondo azul acero */
+    color: white; /* Texto blanco */
+}
+
+.btn-info:hover {
+    background: #1a1a2e; /* Fondo azul oscuro */
+    color: white; /* Texto blanco */
+    transform: translateY(-2px); /* Sube 2px (efecto flotante) */
+    box-shadow: 0 6px 20px rgba(15, 52, 96, 0.3); /* Sombra */
+}
+
+/* ============================================
+   24. BOTÓN ÉXITO (CREAR PRIMER PEDIDO, DESCARGAR)
+   ============================================ */
+.btn-success {
+    background: #2e7d32; /* Fondo verde oscuro */
+    color: white; /* Texto blanco */
+}
+
+.btn-success:hover {
+    background: #1b5e20; /* Fondo verde más oscuro */
+    color: white; /* Texto blanco */
+    transform: translateY(-2px); /* Sube 2px (efecto flotante) */
+    box-shadow: 0 6px 20px rgba(46, 125, 50, 0.3); /* Sombra */
+}
+
+/* ============================================
+   25. BOTÓN ADVERTENCIA (SI LO USAS)
+   ============================================ */
+.btn-warning {
+    background: #f9a825; /* Fondo amarillo */
+    color: #1a1a2e; /* Texto azul oscuro */
+}
+
+.btn-warning:hover {
+    background: #e6a800; /* Fondo amarillo más oscuro */
+    color: #1a1a2e; /* Texto azul oscuro */
+    transform: translateY(-2px); /* Sube 2px (efecto flotante) */
+    box-shadow: 0 6px 20px rgba(249, 168, 37, 0.3); /* Sombra */
+}
+
+/* ============================================
+   26. BOTÓN OUTLINE (PANEL ADMIN)
+   ============================================ */
+.btn-outline-secondary {
+    border: 2px solid #d0d7e2; /* Borde gris claro */
+    color: #5d6d7e; /* Texto gris */
+    background: transparent; /* Sin fondo */
+}
+
+.btn-outline-secondary:hover {
+    background: #1a1a2e; /* Fondo azul oscuro */
+    border-color: #1a1a2e; /* Borde azul oscuro */
+    color: white; /* Texto blanco */
+    transform: translateY(-2px); /* Sube 2px (efecto flotante) */
+    box-shadow: 0 6px 20px rgba(26, 26, 46, 0.15); /* Sombra */
+}
+
+/* ============================================
+   27. BOTÓN GRANDE (BOTONES INFERIORES)
+   ============================================ */
+.btn-lg {
+    padding: 14px 38px; /* Espacio interno más grande */
+    font-size: 0.95rem; /* Texto ligeramente más grande */
+}
+
+/* ============================================
+   28. ALERTAS (MENSAJES DE ÉXITO/ERROR)
+   ============================================ */
+.alert {
+    border-radius: 14px; /* Bordes redondeados */
+    border: none; /* Sin borde */
+    padding: 16px 22px; /* Espacio interno */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); /* Sombra sutil */
+    animation: slideDown 0.4s ease; /* Animación de entrada */
+}
+
+/* Animación de entrada de las alertas (entran deslizándose) */
+@keyframes slideDown {
+    from {
+        opacity: 0; /* Comienza invisible */
+        transform: translateY(-20px); /* Comienza 20px arriba */
+    }
+    to {
+        opacity: 1; /* Termina visible */
+        transform: translateY(0); /* Termina en su posición */
+    }
+}
+
+/* Alerta de éxito (verde) */
+.alert-success {
+    background: #e8f5e9; /* Fondo verde claro */
+    color: #1b5e20; /* Texto verde oscuro */
+    border-left: 5px solid #2e7d32; /* Borde izquierdo verde */
+}
+
+/* Alerta de error (rojo) */
+.alert-danger {
+    background: #ffebee; /* Fondo rojo claro */
+    color: #b71c1c; /* Texto rojo oscuro */
+    border-left: 5px solid #c62828; /* Borde izquierdo rojo */
+}
+
+/* Alerta de advertencia (amarillo) */
+.alert-warning {
+    background: #fff8e1; /* Fondo amarillo claro */
+    color: #e65100; /* Texto naranja oscuro */
+    border-left: 5px solid #f57f17; /* Borde izquierdo naranja */
+}
+
+/* Alerta de información (azul) */
+.alert-info {
+    background: #e0f7fa; /* Fondo azul claro */
+    color: #006064; /* Texto azul oscuro */
+    border-left: 5px solid #00838f; /* Borde izquierdo azul */
+}
+
+/* Icono dentro de la alerta */
+.alert i {
+    margin-right: 12px; /* Espacio a la derecha del icono */
+    font-size: 1.1rem; /* Tamaño del icono */
+}
+
+/* ============================================
+   29. CAMPOS CONDICIONALES
+   ============================================ */
+/* Los campos que se muestran/ocultan según selección (ej: Motivo de Reposición) */
+.conditional-field {
+    display: none !important; /* Ocultos por defecto */
+    transition: all 0.3s ease; /* Cuando aparezcan, será suave */
+}
+
+/* Cuando JavaScript los muestra con display:block, se hacen visibles */
+.conditional-field[style*="display: block"] {
+    display: block !important;
+}
+
+/* ============================================
+   30. RESPONSIVE - TABLETS (PANTALLAS PEQUEÑAS)
+   ============================================ */
+@media (max-width: 992px) {
+    .navbar-brand .brand-text .sub-title {
+        display: none; /* Oculta el subtítulo en pantallas medianas */
+    }
+}
+
+/* ============================================
+   31. RESPONSIVE - TABLETS Y MÓVILES
+   ============================================ */
+@media (max-width: 768px) {
+    .navbar {
+        margin: 0 10px 20px 10px; /* Márgenes laterales en pantallas pequeñas */
+        border-radius: 10px; /* Bordes redondeados */
+        padding: 10px 15px 10px 0px; /* Espacio interno ajustado */
+    }
+    
+    .navbar-brand img {
+        height: 35px; /* Logo más pequeño */
+        padding: 4px 10px; /* Espacio interno reducido */
+    }
+    
+    .navbar-brand .brand-text .main-title {
+        font-size: 1rem; /* Título más pequeño */
+    }
+    
+    .navbar-text {
+        font-size: 0.75rem; /* Texto más pequeño */
+        padding: 5px 12px; /* Espacio interno reducido */
+    }
+    
+    .btn-outline-light {
+        font-size: 0.7rem; /* Botón más pequeño */
+        padding: 4px 12px; /* Espacio interno reducido */
+    }
+    
+    .card-body {
+        padding: 20px !important; /* Espacio interno reducido en la tarjeta */
+    }
+    
+    .btn-lg {
+        padding: 12px 20px; /* Botón más pequeño */
+        font-size: 0.9rem; /* Texto más pequeño */
+        width: 100%; /* Ocupa todo el ancho */
+        margin-bottom: 10px; /* Espacio abajo */
+    }
+    
+    .btn {
+        width: 100%; /* Todos los botones ocupan todo el ancho */
+        margin-bottom: 8px; /* Espacio abajo */
+    }
+    
+    .text-center .btn {
+        margin-left: 0 !important; /* Elimina el margen izquierdo */
+    }
+    
+    .file-upload-wrapper {
+        padding: 15px; /* Espacio interno reducido */
+    }
+}
+
+/* ============================================
+   32. RESPONSIVE - MÓVILES MUY PEQUEÑOS
+   ============================================ */
+@media (max-width: 576px) {
+    .navbar {
+        margin: 0 5px 15px 5px; /* Márgenes laterales más pequeños */
+        border-radius: 8px; /* Bordes menos redondeados */
+        padding: 8px 10px 8px 0px; /* Espacio interno reducido */
+    }
+    
+    .navbar-brand {
+        margin-left: -5px; /* Ajuste fino para pantallas muy pequeñas */
+    }
+    
+    .navbar-brand img {
+        height: 28px; /* Logo aún más pequeño */
+        padding: 3px 8px; /* Espacio interno reducido */
+    }
+    
+    .navbar-brand .brand-text .main-title {
+        font-size: 0.8rem; /* Título más pequeño */
+    }
+    
+    .navbar-text {
+        font-size: 0.6rem; /* Texto más pequeño */
+        padding: 4px 10px; /* Espacio interno reducido */
+    }
+    
+    .btn-outline-light {
+        font-size: 0.6rem; /* Botón más pequeño */
+        padding: 3px 10px; /* Espacio interno reducido */
+        border-width: 1px; /* Borde más delgado */
+    }
+}
+
+/* ============================================
+   33. ANIMACIONES
+   ============================================ */
+/* Animación de entrada de la tarjeta (aparece desde abajo) */
+@keyframes fadeInUp {
+    from {
+        opacity: 0; /* Comienza invisible */
+        transform: translateY(20px); /* Comienza 20px abajo */
+    }
+    to {
+        opacity: 1; /* Termina visible */
+        transform: translateY(0); /* Termina en su posición */
+    }
+}
+
+/* La tarjeta tiene animación de entrada */
+.card {
+    animation: fadeInUp 0.5s ease; /* Aparece desde abajo en 0.5 segundos */
+}
+
+/* ============================================
+   34. ADMIN PANEL - ESTILOS ADICIONALES
+   ============================================ */
+/* Tarjeta de pedido en el panel de administración */
+.pedido-card {
+    transition: all 0.2s ease; /* Cambios suaves */
+    border-radius: 14px; /* Bordes redondeados */
+    overflow: hidden; /* Oculta lo que sobresalga */
+}
+
+.pedido-card:hover {
+    transform: translateY(-4px); /* Sube 4px al pasar el mouse */
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); /* Sombra más pronunciada */
+}
+
+.pedido-card .card-header {
+    padding: 14px 22px; /* Espacio interno reducido */
+}
+
+/* Badges (etiquetas) en el panel de administración */
+.pedido-card .badge {
+    font-size: 0.75rem; /* Tamaño pequeño */
+    padding: 5px 14px; /* Espacio interno */
+    border-radius: 20px; /* Bordes redondeados */
+    font-weight: 700; /* Texto en negrita */
+}
+
+/* Badge de pedido normal (verde) */
+.badge-normal {
+    background: linear-gradient(135deg, #2e7d32, #1b5e20); /* Gradiente verde */
+    color: white; /* Texto blanco */
+}
+
+/* Badge de pedido de reposición (naranja) */
+.badge-reposicion {
+    background: linear-gradient(135deg, #f57f17, #e65100); /* Gradiente naranja */
+    color: white; /* Texto blanco */
+}
+
+/* Badge de pedido de urgencia (rojo) */
+.badge-urgencia {
+    background: linear-gradient(135deg, #c62828, #b71c1c); /* Gradiente rojo */
+    color: white; /* Texto blanco */
+}
+
+/* Contenedor de filtros en el panel de administración */
+.filtros-container {
+    background: #f8fafc; /* Fondo gris muy claro */
+    border-radius: 14px; /* Bordes redondeados */
+    padding: 22px; /* Espacio interno */
+    margin-bottom: 20px; /* Espacio abajo */
+    border: 1px solid #e8edf3; /* Borde gris */
+}
+
+/* Etiquetas de los filtros */
+.filtros-container .form-label {
+    font-size: 0.8rem; /* Tamaño pequeño */
+    text-transform: uppercase; /* Mayúsculas */
+    letter-spacing: 0.5px; /* Espacio entre letras */
+    color: #7f8c8d; /* Color gris */
+    font-weight: 700; /* Negrita */
+}
+
+/* Botón de descarga en el panel de administración */
+.btn-descarga {
+    background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%); /* Gradiente verde */
+    color: white; /* Texto blanco */
+    box-shadow: 0 4px 20px rgba(46, 125, 50, 0.2); /* Sombra verde */
+    padding: 12px 32px; /* Espacio interno */
+    border-radius: 8px; /* Bordes ligeramente redondeados */
+    font-weight: 700; /* Negrita */
+    border: none; /* Sin borde */
+    transition: all 0.3s ease; /* Cambios suaves */
+    text-transform: uppercase; /* Mayúsculas */
+    letter-spacing: 0.5px; /* Espacio entre letras */
+}
+
+.btn-descarga:hover {
+    transform: translateY(-2px); /* Sube 2px al pasar el mouse */
+    box-shadow: 0 6px 20px rgba(46, 125, 50, 0.3); /* Sombra más pronunciada */
+    color: white; /* Texto blanco */
+}
+
+/* ============================================
+   35. UTILIDADES
+   ============================================ */
+.spinner-border-sm {
+    width: 1.2rem; /* Ancho del spinner pequeño */
+    height: 1.2rem; /* Alto del spinner pequeño */
+    border-width: 0.2em; /* Grosor del borde */
+}
+
+.text-muted-small {
+    font-size: 0.75rem; /* Texto pequeño */
+    color: #95a5a6; /* Color gris */
+    letter-spacing: 0.3px; /* Espacio entre letras */
+}

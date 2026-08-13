@@ -1,0 +1,403 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Gestión de Pedidos{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-12">
+    <!-- Título -->
+    <div class="text-center mb-4">
+      <h1 class="display-6 fw-bold" style="color: #1a1a2e">
+        <i class="fas fa-clipboard-list" style="color: #0f3460;"></i> Gestión de Pedidos
+      </h1>
+      <p class="text-muted">
+        Complete todos los campos para registrar un nuevo pedido
+      </p>
+    </div>
+
+    <!-- Formulario -->
+    <div class="card">
+      <div class="card-header">
+        <h4 class="mb-0">
+          <i class="fas fa-plus-circle me-2"></i>Nuevo Pedido
+        </h4>
+      </div>
+      <div class="card-body p-4">
+        <form method="post" enctype="multipart/form-data" id="pedidoForm" action="{% url 'pedidos:guardar_pedido' %}">
+          {% csrf_token %}
+
+          <!-- DATOS DEL PEDIDO -->
+          <h5 class="mb-3">
+            <i class="fas fa-info-circle me-2"></i>Datos del Pedido
+          </h5>
+          <div class="row g-3">
+            <!-- Nota de Venta -->
+            <div class="col-md-3">
+              <label for="nota_venta" class="form-label required-field">Nota de Venta</label>
+              <input type="number" class="form-control" id="nota_venta" name="nota_venta" placeholder="Ej: 12345" required />
+            </div>
+
+            <!-- Sucursal -->
+            <div class="col-md-3">
+              <label for="sucursal" class="form-label required-field">Sucursal</label>
+              {% if vendedor_actual %}
+                <input type="hidden" name="sucursal" value="{{ vendedor_actual.sucursal.id }}">
+                <div class="form-control" style="background: #e9ecef; font-weight: 600; color: #0f3460; cursor: not-allowed;">
+                  <i class="fas fa-store me-2"></i>{{ vendedor_actual.sucursal.nombre }}
+                </div>
+              {% else %}
+                <select class="form-select" id="sucursal" name="sucursal" required>
+                  <option value="">Seleccionar...</option>
+                  {% for sucursal in sucursales %}
+                    <option value="{{ sucursal.id }}">
+                      {{ sucursal.nombre }}
+                    </option>
+                  {% endfor %}
+                </select>
+              {% endif %}
+            </div>
+
+            <!-- Vendedor -->
+            <div class="col-md-3">
+              <label for="vendedor" class="form-label required-field">Vendedor</label>
+              {% if vendedor_actual %}
+                <input type="hidden" name="vendedor" value="{{ vendedor_actual.id }}">
+                <div class="form-control" style="background: #e9ecef; font-weight: 600; color: #0f3460; cursor: not-allowed;">
+                  <i class="fas fa-user me-2"></i>{{ vendedor_actual.nombre }}
+                </div>
+              {% else %}
+                <select class="form-select" id="vendedor" name="vendedor" required disabled>
+                  <option value="">Primero seleccione sucursal</option>
+                </select>
+              {% endif %}
+            </div>
+
+            <!-- Cliente (autocompletar) -->
+            <div class="col-md-3">
+              <label for="cliente_input" class="form-label required-field">Cliente</label>
+              <div style="position: relative">
+                <input type="text" class="form-control" id="cliente_input" placeholder="Escriba para buscar..." autocomplete="off" />
+                <input type="hidden" id="cliente_id" name="cliente_id" required />
+                <div id="sugerencias" class="sugerencias"></div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="my-4" />
+
+          <!-- TIPO DE PEDIDO -->
+          <h5 class="mb-3">
+            <i class="fas fa-tag me-2"></i>Detalles del Pedido
+          </h5>
+          <div class="row g-3">
+            <!-- Tipo de Pedido -->
+            <div class="col-md-3">
+              <label for="tipo_pedido" class="form-label required-field">Tipo de Pedido</label>
+              <select class="form-select" id="tipo_pedido" name="tipo_pedido" required>
+                <option value="">Seleccionar...</option>
+                {% for value, label in tipos_pedido %}
+                  <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- Motivo (solo si es Reposición) -->
+            <div class="col-md-3 conditional-field" id="motivo_container" style="display: none;">
+              <label for="motivo" class="form-label required-field">Motivo de Reposición</label>
+              <select class="form-select" id="motivo" name="motivo">
+                <option value="">Seleccionar...</option>
+                {% for value, label in motivos_reposicion %}
+                  <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- Tipo de Proceso -->
+            <div class="col-md-3">
+              <label for="tipo_proceso" class="form-label required-field">Tipo de Proceso</label>
+              <select class="form-select" id="tipo_proceso" name="tipo_proceso" required>
+                <option value="">Seleccionar...</option>
+                {% for value, label in tipos_proceso %}
+                  <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- Opciones Termopanel -->
+            <div class="col-md-3 conditional-field" id="termopanel_container" style="display: none;">
+              <label class="form-label">Opciones Termopanel</label>
+              <div class="d-flex gap-3 pt-1">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="valvula" name="valvula" />
+                  <label class="form-check-label" for="valvula">Válvula</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="gas_argon" name="gas_argon" />
+                  <label class="form-check-label" for="gas_argon">Gas Argón</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="my-4" />
+
+          <!-- ARCHIVOS -->
+          <h5 class="mb-3">
+            <i class="fas fa-file-upload me-2"></i>Archivos Adjuntos
+          </h5>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label required-field">Nota de Venta (PDF)</label>
+              <div class="file-upload-wrapper">
+                <input type="file" id="archivo_nota" name="archivo_nota" accept=".pdf" required />
+                <div class="file-upload-label">
+                  <i class="fas fa-file-pdf fa-2x" style="color: #dc3545"></i>
+                  <p class="mb-0">Haga clic o arrastre PDF</p>
+                  <small class="text-muted">Solo PDF</small>
+                </div>
+                <div id="file_nota_name" class="file-name"></div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Nota de Herraje (PDF)</label>
+              <div class="file-upload-wrapper">
+                <input type="file" id="archivo_herraje" name="archivo_herraje" accept=".pdf" />
+                <div class="file-upload-label">
+                  <i class="fas fa-file-pdf fa-2x" style="color: #0d6efd"></i>
+                  <p class="mb-0">Haga clic o arrastre PDF</p>
+                  <small class="text-muted">Opcional</small>
+                </div>
+                <div id="file_herraje_name" class="file-name"></div>
+              </div>
+            </div>
+
+            <!-- Múltiples Planos -->
+            <div class="col-md-4">
+              <label class="form-label">Planos (PNG, JPG, PDF)</label>
+              <div class="file-upload-wrapper">
+                <input type="file" id="archivo_plano" name="archivo_plano" accept=".png,.jpg,.jpeg,.pdf" multiple />
+                <div class="file-upload-label">
+                  <i class="fas fa-images fa-2x" style="color: #198754"></i>
+                  <p class="mb-0">Haga clic o arrastre</p>
+                  <small class="text-muted">Múltiples archivos permitidos</small>
+                </div>
+                <div id="file_plano_name" class="file-name"></div>
+              </div>
+              <div id="plano_lista" class="mt-2 small"></div>
+            </div>
+          </div>
+
+          <!-- Botones -->
+          <div class="text-center mt-4 btn-inf">
+            <button type="submit" class="btn btn-primary btn-lg">
+              <i class="fas fa-save me-2"></i>Guardar Pedido
+            </button>
+            <button type="reset" class="btn btn-secondary btn-lg ms-2">
+              <i class="fas fa-undo me-2"></i>Limpiar
+            </button>
+            <a href="{% url 'pedidos:lista_clientes' %}" class="btn btn-info btn-lg ms-2">
+              <i class="fas fa-users me-2"></i>Gestionar Clientes
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Botón para Admin (solo superuser) -->
+
+    <!--
+    {% if user.is_superuser %}
+    <div class="text-center mt-4">
+      <a href="{% url 'pedidos:admin_panel' %}" class="btn btn-outline-secondary">
+        <i class="fas fa-cog me-2"></i>Panel de Administración
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+-->
+
+<!-- JavaScript -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // ========== 1. CARGAR VENDEDORES POR SUCURSAL (SOLO PARA ADMIN) ==========
+    {% if not vendedor_actual %}
+      const sucursalSelect = document.getElementById("sucursal");
+      const vendedorSelect = document.getElementById("vendedor");
+
+      if (sucursalSelect && vendedorSelect) {
+        sucursalSelect.addEventListener("change", function () {
+          const sucursalId = this.value;
+          if (sucursalId) {
+            fetch(`/api/vendedores/?sucursal=${sucursalId}`)
+              .then((response) => response.json())
+              .then((data) => {
+                vendedorSelect.innerHTML = '<option value="">Seleccionar...</option>';
+                data.forEach((v) => {
+                  vendedorSelect.innerHTML += `<option value="${v.id}">${v.nombre}</option>`;
+                });
+                vendedorSelect.disabled = false;
+              });
+          } else {
+            vendedorSelect.innerHTML = '<option value="">Primero seleccione sucursal</option>';
+            vendedorSelect.disabled = true;
+          }
+        });
+      }
+    {% endif %}
+
+    // ========== 2. AUTOCOMPLETADO DE CLIENTES ==========
+    const clienteInput = document.getElementById("cliente_input");
+    const clienteId = document.getElementById("cliente_id");
+    const sugerencias = document.getElementById("sugerencias");
+    let timeoutId;
+
+    clienteInput.addEventListener("input", function () {
+      clearTimeout(timeoutId);
+      const query = this.value.trim();
+
+      if (query.length < 2) {
+        sugerencias.style.display = "none";
+        return;
+      }
+
+      timeoutId = setTimeout(() => {
+        fetch(`/api/clientes/?q=${encodeURIComponent(query)}`)
+          .then((response) => response.json())
+          .then((data) => {
+            sugerencias.innerHTML = "";
+            if (data.length > 0) {
+              data.forEach((cliente) => {
+                const div = document.createElement("div");
+                div.className = "sugerencia-item";
+                div.innerHTML = `<strong>${cliente.nombre}</strong> <small class="text-muted">(${cliente.rut})</small>`;
+                div.addEventListener("click", function () {
+                  clienteInput.value = cliente.nombre;
+                  clienteId.value = cliente.id;
+                  sugerencias.style.display = "none";
+                });
+                sugerencias.appendChild(div);
+              });
+              sugerencias.style.display = "block";
+            } else {
+              sugerencias.style.display = "none";
+            }
+          });
+      }, 300);
+    });
+
+    // Ocultar sugerencias al hacer clic fuera
+    document.addEventListener("click", function (e) {
+      if (!clienteInput.contains(e.target) && !sugerencias.contains(e.target)) {
+        sugerencias.style.display = "none";
+      }
+    });
+
+    // ========== 3. MOSTRAR MOTIVO SI ES REPOSICIÓN ==========
+    const tipoPedido = document.getElementById("tipo_pedido");
+    const motivoContainer = document.getElementById("motivo_container");
+    const motivoSelect = document.getElementById("motivo");
+
+    tipoPedido.addEventListener("change", function () {
+      if (this.value === "REPOSICION") {
+        motivoContainer.style.display = "block";
+        motivoSelect.required = true;
+      } else {
+        motivoContainer.style.display = "none";
+        motivoSelect.required = false;
+        motivoSelect.value = "";
+      }
+    });
+
+    // ========== 4. MOSTRAR OPCIONES TERMOPANEL ==========
+    const tipoProceso = document.getElementById("tipo_proceso");
+    const termopanelContainer = document.getElementById("termopanel_container");
+
+    // Estado inicial
+    if (tipoProceso.value === "TERMOPANEL") {
+      termopanelContainer.style.display = "block";
+    } else {
+      termopanelContainer.style.display = "none";
+    }
+
+    tipoProceso.addEventListener("change", function () {
+      if (this.value === "TERMOPANEL") {
+        termopanelContainer.style.display = "block";
+      } else {
+        termopanelContainer.style.display = "none";
+        document.getElementById("valvula").checked = false;
+        document.getElementById("gas_argon").checked = false;
+      }
+    });
+
+    // ========== 5. NOMBRE DE ARCHIVOS SELECCIONADOS ==========
+    function setupFileInput(inputId, displayId) {
+      const input = document.getElementById(inputId);
+      const display = document.getElementById(displayId);
+      if (input && display) {
+        input.addEventListener("change", function () {
+          if (this.files.length > 0) {
+            display.textContent = `📎 ${this.files[0].name}`;
+            display.style.color = "#0f3460";
+          } else {
+            display.textContent = "";
+          }
+        });
+      }
+    }
+
+    setupFileInput("archivo_nota", "file_nota_name");
+    setupFileInput("archivo_herraje", "file_herraje_name");
+    setupFileInput("archivo_plano", "file_plano_name");
+
+    // ========== MOSTRAR MÚLTIPLES PLANOS SELECCIONADOS ==========
+    document.getElementById("archivo_plano").addEventListener("change", function () {
+      const lista = document.getElementById("plano_lista");
+      lista.innerHTML = "";
+      if (this.files.length > 0) {
+        for (let i = 0; i < this.files.length; i++) {
+          const div = document.createElement("div");
+          div.innerHTML = `📎 ${this.files[i].name} (${(this.files[i].size / 1024).toFixed(1)} KB)`;
+          div.style.color = "#0f3460";
+          lista.appendChild(div);
+        }
+      }
+    });
+
+    // ========== 6. VALIDACIÓN DEL FORMULARIO ==========
+    document.getElementById("pedidoForm").addEventListener("submit", function (e) {
+      const clienteIdVal = clienteId.value;
+      if (!clienteIdVal) {
+        e.preventDefault();
+        alert("Por favor, seleccione un cliente de la lista de sugerencias.");
+        clienteInput.focus();
+        return false;
+      }
+
+      {% if vendedor_actual %}
+        // Si es vendedor, no validar el selector (ya viene oculto)
+      {% else %}
+        const vendedorSelect = document.getElementById("vendedor");
+        if (vendedorSelect.disabled || !vendedorSelect.value) {
+          e.preventDefault();
+          alert("Por favor, seleccione un vendedor.");
+          document.getElementById("sucursal").focus();
+          return false;
+        }
+      {% endif %}
+
+      const archivoNota = document.getElementById("archivo_nota");
+      if (!archivoNota.files || archivoNota.files.length === 0) {
+        e.preventDefault();
+        alert("Debe subir el archivo PDF de la Nota de Venta.");
+        archivoNota.focus();
+        return false;
+      }
+
+      return true;
+    });
+  });
+</script>
+{% endblock %}

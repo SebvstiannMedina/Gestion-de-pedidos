@@ -1,0 +1,1022 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Panel de Administración{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ============================================
+       ADMIN PANEL - VERSION PREMIUM
+       ============================================ */
+
+    /* ----- TARJETAS DE ESTADÍSTICAS ----- */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+
+    .stat-card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 18px 20px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        border: 1px solid #e8edf3;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 40px rgba(15, 52, 96, 0.08);
+        border-color: transparent;
+    }
+
+    .stat-card .stat-icon-wrap {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        flex-shrink: 0;
+    }
+
+    .stat-card .stat-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .stat-card .stat-number {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: #1a1a2e;
+        line-height: 1.1;
+    }
+
+    .stat-card .stat-label {
+        font-size: 0.7rem;
+        color: #7f8c8d;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        font-weight: 600;
+    }
+
+    .stat-card.primary::before { background: #0f3460; }
+    .stat-card.primary .stat-icon-wrap { background: #e8f0fe; color: #0f3460; }
+
+    .stat-card.success::before { background: #2e7d32; }
+    .stat-card.success .stat-icon-wrap { background: #e8f5e9; color: #2e7d32; }
+
+    .stat-card.warning::before { background: #f57f17; }
+    .stat-card.warning .stat-icon-wrap { background: #fff3e0; color: #f57f17; }
+
+    .stat-card.info::before { background: #00838f; }
+    .stat-card.info .stat-icon-wrap { background: #e0f7fa; color: #00838f; }
+
+    .stat-card.danger::before { background: #c62828; }
+    .stat-card.danger .stat-icon-wrap { background: #ffebee; color: #c62828; }
+
+    /* ----- FILTROS AVANZADOS ----- */
+    .filtros-card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 20px 22px;
+        margin-bottom: 28px;
+        border: 1px solid #e8edf3;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .filtros-card:hover {
+        border-color: #0f3460;
+        box-shadow: 0 4px 20px rgba(15, 52, 96, 0.05);
+    }
+
+    .filtros-card .form-label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: #5d6d7e;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    .filtros-card .form-control,
+    .filtros-card .form-select {
+        border-radius: 10px;
+        border: 2px solid #e8edf3;
+        padding: 9px 14px;
+        font-size: 0.9rem;
+        background: #fafbfc;
+        transition: all 0.3s ease;
+    }
+
+    .filtros-card .form-control:focus,
+    .filtros-card .form-select:focus {
+        border-color: #0f3460;
+        box-shadow: 0 0 0 4px rgba(15, 52, 96, 0.06);
+        background: #ffffff;
+    }
+
+    .btn-filtrar {
+        background: linear-gradient(135deg, #1a1a2e, #0f3460);
+        color: white;
+        border: none;
+        padding: 9px 20px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.82rem;
+        transition: all 0.3s ease;
+        width: 100%;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-filtrar:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(15, 52, 96, 0.25);
+        color: white;
+    }
+
+    /* ----- BOTONES HEADER ----- */
+    .btn-action {
+        padding: 7px 16px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.78rem;
+        transition: all 0.3s ease;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    .btn-action:hover {
+        transform: translateY(-2px);
+        color: white;
+        text-decoration: none;
+    }
+
+    .btn-action-vendedores {
+        background: linear-gradient(135deg, #6c3483, #8e44ad);
+        color: white;
+        box-shadow: 0 2px 12px rgba(108, 52, 131, 0.2);
+    }
+    .btn-action-vendedores:hover { box-shadow: 0 6px 20px rgba(108, 52, 131, 0.3); color: white; }
+
+    .btn-action-download {
+        background: linear-gradient(135deg, #2e7d32, #1b5e20);
+        color: white;
+        box-shadow: 0 2px 12px rgba(46, 125, 50, 0.2);
+    }
+    .btn-action-download:hover { box-shadow: 0 6px 20px rgba(46, 125, 50, 0.3); color: white; }
+
+    .btn-action-back {
+        background: linear-gradient(135deg, #6c757d, #495057);
+        color: white;
+        box-shadow: 0 2px 12px rgba(108, 117, 125, 0.15);
+    }
+    .btn-action-back:hover { box-shadow: 0 6px 20px rgba(108, 117, 125, 0.25); color: white; }
+
+    /* ----- TABLA ----- */
+    .table-wrap {
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid #e8edf3;
+        overflow-x: auto;
+    }
+
+    .table-admin {
+        font-size: 0.82rem;
+        margin: 0;
+        min-width: 1000px;
+        width: 100%;
+    }
+
+    .table-admin thead th {
+        background: linear-gradient(135deg, #1a1a2e, #0f3460);
+        color: white;
+        border: none;
+        padding: 12px 14px;
+        font-weight: 700;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        white-space: nowrap;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .table-admin tbody td {
+        padding: 10px 14px;
+        vertical-align: middle;
+        border-bottom: 1px solid #f0f4f8;
+        background: #ffffff;
+    }
+
+    .table-admin tbody tr {
+        transition: all 0.2s ease;
+    }
+
+    .table-admin tbody tr:hover td {
+        background: #f8fafc;
+    }
+
+    .table-admin tbody tr.descargado td {
+        background: #f0fff4;
+    }
+
+    .table-admin tbody tr.descargado-reciente td {
+        background: #e6f7ed;
+        animation: pulseRow 2s infinite;
+    }
+
+    @keyframes pulseRow {
+        0%, 100% { background: #e6f7ed; }
+        50% { background: #c8f0d8; }
+    }
+
+    .table-admin .badge-id {
+        background: #e8edf3;
+        color: #1a1a2e;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+    }
+
+    /* ----- BADGES ----- */
+    .badge-estado {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.65rem;
+        letter-spacing: 0.3px;
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+    .badge-urgente { background: #c62828; color: white; }
+    .badge-reposicion { background: #f57f17; color: white; }
+    .badge-normal { background: #2e7d32; color: white; }
+
+    .badge-descargado { background: #2e7d32; color: white; }
+    .badge-no-descargado { background: #6c757d; color: white; }
+    .badge-ultima { background: #f57f17; color: white; }
+
+    .badge-proceso {
+        background: #e3f2fd;
+        color: #0f3460;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.65rem;
+    }
+
+    /* ----- FILE LINKS ----- */
+    .file-link {
+        text-decoration: none;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-size: 0.65rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        white-space: nowrap;
+    }
+
+    .file-link:hover {
+        transform: translateY(-1px);
+        color: white;
+        text-decoration: none;
+    }
+
+    .file-link.pdf { background: #ffebee; color: #c62828; }
+    .file-link.pdf:hover { background: #c62828; color: white; }
+
+    .file-link.image { background: #e8f5e9; color: #2e7d32; }
+    .file-link.image:hover { background: #2e7d32; color: white; }
+
+    .file-link.herraje { background: #e3f2fd; color: #0f3460; }
+    .file-link.herraje:hover { background: #0f3460; color: white; }
+
+    /* ----- CHECKBOX ----- */
+    .checkbox-pedido {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        border-radius: 4px;
+        border: 2px solid #c5d0db;
+        transition: all 0.2s ease;
+    }
+
+    .checkbox-pedido:checked {
+        background-color: #0f3460;
+        border-color: #0f3460;
+    }
+
+    .checkbox-pedido:hover {
+        border-color: #0f3460;
+    }
+
+    /* ----- COLUMNA ACCIONES ----- */
+    .btn-eliminar {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.25s ease;
+        border: none;
+        font-size: 0.8rem;
+        cursor: pointer;
+        background: #ffebee;
+        color: #c62828;
+    }
+
+    .btn-eliminar:hover {
+        background: #c62828;
+        color: white;
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 4px 15px rgba(198, 40, 40, 0.25);
+    }
+
+    /* ----- BOTÓN DESCARGA SELECTIVA ----- */
+    .btn-descarga-selectiva {
+        background: linear-gradient(135deg, #2e7d32, #1b5e20);
+        color: white;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-descarga-selectiva:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(46, 125, 50, 0.3);
+        color: white;
+    }
+
+    .btn-descarga-selectiva:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    /* ----- EMPTY STATE ----- */
+    .empty-state {
+        text-align: center;
+        padding: 50px 20px;
+    }
+
+    .empty-state .empty-icon {
+        font-size: 4rem;
+        color: #d0d7e2;
+        margin-bottom: 16px;
+        display: block;
+    }
+
+    .empty-state h4 {
+        color: #1a1a2e;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .empty-state p {
+        color: #95a5a6;
+        max-width: 400px;
+        margin: 0 auto 20px;
+    }
+
+    /* ----- PAGINACIÓN ----- */
+    .pagination .page-link {
+        color: #0f3460;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 8px;
+        margin: 0 2px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    .pagination .page-link:hover {
+        background: #e8edf3;
+        color: #0f3460;
+        transform: translateY(-2px);
+    }
+
+    .pagination .page-item.active .page-link {
+        background: linear-gradient(135deg, #1a1a2e, #0f3460);
+        color: white;
+        border: none;
+        box-shadow: 0 4px 15px rgba(15, 52, 96, 0.2);
+    }
+
+    .pagination .page-item.disabled .page-link {
+        color: #c5d0db;
+        background: transparent;
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 992px) {
+        .stats-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .stat-card {
+            padding: 14px 16px;
+        }
+
+        .stat-card .stat-icon-wrap {
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+        }
+
+        .stat-card .stat-number {
+            font-size: 1.3rem;
+        }
+
+        .filtros-card {
+            padding: 16px;
+        }
+
+        .btn-action {
+            font-size: 0.7rem;
+            padding: 5px 12px;
+        }
+
+        .table-admin {
+            font-size: 0.75rem;
+        }
+
+        .table-admin thead th,
+        .table-admin tbody td {
+            padding: 8px 10px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .stats-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .stat-card {
+            padding: 10px 12px;
+            border-radius: 12px;
+            gap: 10px;
+        }
+
+        .stat-card .stat-icon-wrap {
+            width: 34px;
+            height: 34px;
+            font-size: 1rem;
+            border-radius: 10px;
+        }
+
+        .stat-card .stat-number {
+            font-size: 1.1rem;
+        }
+
+        .stat-card .stat-label {
+            font-size: 0.6rem;
+        }
+
+        .table-admin {
+            font-size: 0.7rem;
+            min-width: 700px;
+        }
+
+        .table-admin thead th,
+        .table-admin tbody td {
+            padding: 6px 8px;
+        }
+
+        .badge-estado {
+            font-size: 0.55rem;
+            padding: 3px 8px;
+        }
+
+        .file-link {
+            font-size: 0.55rem;
+            padding: 2px 6px;
+        }
+
+        .btn-eliminar {
+            width: 28px;
+            height: 28px;
+            font-size: 0.7rem;
+        }
+
+        .pagination .page-link {
+            padding: 6px 10px;
+            font-size: 0.75rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <!-- ========== CARD PRINCIPAL ========== -->
+        <div class="card">
+            <!-- HEADER -->
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <h4 class="mb-0">
+                    <i class="fas fa-chart-pie me-2"></i>Panel de Administración
+                </h4>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'pedidos:admin_vendedores' %}" class="btn-action btn-action-vendedores">
+                        <i class="fas fa-users-cog"></i> Vendedores
+                    </a>
+                    <a href="{% url 'pedidos:descargar_todos_pdf' %}{% if request.GET %}?{{ request.GET.urlencode }}{% endif %}"
+                        class="btn-action btn-action-download">
+                        <i class="fas fa-download"></i> Descargar
+                    </a>
+                    <a href="{% url 'pedidos:index' %}" class="btn-action btn-action-back">
+                        <i class="fas fa-arrow-left"></i> Volver
+                    </a>
+                </div>
+            </div>
+
+            <!-- BODY -->
+            <div class="card-body">
+                <!-- Mensajes -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show">
+                            <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-circle{% else %}info-circle{% endif %} me-2"></i>
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <!-- ========== ESTADÍSTICAS ========== -->
+                <div class="stats-grid">
+                    <div class="stat-card primary">
+                        <div class="stat-icon-wrap"><i class="fas fa-file-alt"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number">{{ total_pedidos }}</div>
+                            <div class="stat-label">Total Pedidos</div>
+                        </div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-icon-wrap"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number">{{ page_obj.paginator.count }}</div>
+                            <div class="stat-label">En Sistema</div>
+                        </div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-icon-wrap"><i class="fas fa-download"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number">{{ ultimos_pedidos_descargados|length }}</div>
+                            <div class="stat-label">Última Descarga</div>
+                        </div>
+                    </div>
+                    <div class="stat-card info">
+                        <div class="stat-icon-wrap"><i class="fas fa-calendar-day"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number">{% now "d/m" %}</div>
+                            <div class="stat-label">Fecha Actual</div>
+                        </div>
+                    </div>
+                    <div class="stat-card danger">
+                        <div class="stat-icon-wrap"><i class="fas fa-clock"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number">{% now "H:i" %}</div>
+                            <div class="stat-label">Hora Actual</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== FILTROS AVANZADOS ========== -->
+                <div class="filtros-card">
+                    <form method="get" class="row g-3 align-items-end" id="formFiltros">
+                        <!-- FILA 1: Búsqueda rápida -->
+                        <div class="col-12">
+                            <div class="row g-2">
+                                <div class="col-md-4">
+                                    <label class="form-label"><i class="fas fa-search me-1"></i>Nota de Venta</label>
+                                    <input type="text" name="nota_venta" class="form-control" 
+                                           placeholder="Ej: 12345" value="{{ nota_venta|default:'' }}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label"><i class="fas fa-user me-1"></i>Cliente</label>
+                                    <input type="text" name="cliente" class="form-control" 
+                                           placeholder="Nombre del cliente" value="{{ cliente|default:'' }}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label"><i class="fas fa-user-tie me-1"></i>Vendedor</label>
+                                    <select name="vendedor_id" class="form-select">
+                                        <option value="">Todos</option>
+                                        {% for v in vendedores %}
+                                            <option value="{{ v.id }}" {% if vendedor_id == v.id|stringformat:"s" %}selected{% endif %}>
+                                                {{ v.nombre }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FILA 2: Filtros de tipo -->
+                        <div class="col-12">
+                            <div class="row g-2">
+                                <div class="col-md-3">
+                                    <label class="form-label"><i class="fas fa-tag me-1"></i>Tipo de Pedido</label>
+                                    <select name="tipo_pedido" class="form-select">
+                                        <option value="">Todos</option>
+                                        {% for value, label in tipos_pedido %}
+                                            <option value="{{ value }}" {% if tipo_pedido == value %}selected{% endif %}>
+                                                {{ label }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label"><i class="fas fa-cogs me-1"></i>Tipo de Proceso</label>
+                                    <select name="tipo_proceso" class="form-select">
+                                        <option value="">Todos</option>
+                                        {% for value, label in tipos_proceso %}
+                                            <option value="{{ value }}" {% if tipo_proceso == value %}selected{% endif %}>
+                                                {{ label }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label"><i class="fas fa-calendar-alt me-1"></i>Fecha Desde</label>
+                                    <input type="date" name="fecha_desde" class="form-control" value="{{ fecha_desde|default:'' }}">
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label"><i class="fas fa-calendar-alt me-1"></i>Fecha Hasta</label>
+                                    <input type="date" name="fecha_hasta" class="form-control" value="{{ fecha_hasta|default:'' }}">
+                                </div>
+                                <div class="col-md-2">
+                                    <button type="submit" class="btn-filtrar" id="btnFiltrar">
+                                        <i class="fas fa-search me-2"></i>Filtrar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Resumen de filtros activos -->
+                    {% if fecha_desde or fecha_hasta or nota_venta or cliente or vendedor_id or tipo_pedido or tipo_proceso %}
+                        <div class="mt-3 d-flex flex-wrap align-items-center gap-2">
+                            <span class="badge bg-info">Filtros activos</span>
+                            {% if nota_venta %}🔍 NV: {{ nota_venta }} {% endif %}
+                            {% if cliente %}👤 Cliente: {{ cliente }} {% endif %}
+                            {% if vendedor_id %}👤 Vendedor: {{ vendedor_id }} {% endif %}
+                            {% if tipo_pedido %}🏷️ Tipo: {{ tipo_pedido }} {% endif %}
+                            {% if tipo_proceso %}⚙️ Proceso: {{ tipo_proceso }} {% endif %}
+                            {% if fecha_desde %}📅 Desde: {{ fecha_desde }} {% endif %}
+                            {% if fecha_hasta %}📅 Hasta: {{ fecha_hasta }} {% endif %}
+                            <a href="{% url 'pedidos:admin_panel' %}" class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-times"></i> Limpiar
+                            </a>
+                        </div>
+                    {% endif %}
+
+                    <!-- Contador de pedidos -->
+                    <div class="mt-3">
+                        <span class="text-muted">
+                            <i class="fas fa-file-alt me-1"></i>
+                            <strong>{{ page_obj.paginator.count }}</strong> pedido{% if page_obj.paginator.count != 1 %}s{% endif %} encontrado{% if page_obj.paginator.count != 1 %}s{% endif %}
+                            {% if page_obj.paginator.count > 0 %}
+                                <span class="badge bg-success ms-2">
+                                    <i class="fas fa-check-circle me-1"></i>
+                                    Listos para descargar
+                                </span>
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- ========== DESCARGA SELECTIVA ========== -->
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <div>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="seleccionarTodos()">
+                            <i class="fas fa-check-double me-1"></i> Seleccionar Todos
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="deseleccionarTodos()">
+                            <i class="fas fa-times me-1"></i> Deseleccionar
+                        </button>
+                        <span class="ms-2 text-muted small" id="contadorSeleccionados">0 seleccionados</span>
+                    </div>
+                    <form method="post" action="{% url 'pedidos:descargar_seleccionados_pdf' %}" id="formDescargaSeleccionados">
+                        {% csrf_token %}
+                        <input type="hidden" name="pedidos_seleccionados" id="pedidosSeleccionadosInput" value="">
+                        <button type="submit" class="btn-descarga-selectiva" id="btnDescargarSeleccionados" disabled>
+                            <i class="fas fa-download me-1"></i> Descargar Seleccionados
+                        </button>
+                    </form>
+                </div>
+
+                <!-- ========== TABLA ========== -->
+                {% if page_obj %}
+                    <div class="table-wrap">
+                        <div class="table-responsive">
+                            <table class="table table-admin" id="tablaPedidos">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 40px;">
+                                            <input type="checkbox" id="seleccionarTodosCheckbox" onchange="toggleAllCheckboxes(this)">
+                                        </th>
+                                        <th>ID</th>
+                                        <th>Nota Venta</th>
+                                        <th>Cliente</th>
+                                        <th>Sucursal</th>
+                                        <th>Vendedor</th>
+                                        <th>Tipo</th>
+                                        <th>Proceso</th>
+                                        <th>Fecha</th>
+                                        <th>Archivos</th>
+                                        <th>Estado</th>
+                                        <th style="text-align:center; min-width:45px;">Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for pedido in page_obj %}
+                                        <tr class="{% if pedido.id in ultimos_pedidos_descargados %}descargado-reciente{% elif pedido.ultima_descarga %}descargado{% endif %}">
+                                            <td>
+                                                <input type="checkbox" class="checkbox-pedido" value="{{ pedido.id }}" 
+                                                       onchange="actualizarContador()">
+                                            </td>
+                                            <td><span class="badge-id">{{ forloop.counter }}</span></td>
+                                            <td><strong>{{ pedido.nota_venta }}</strong></td>
+                                            <td>{{ pedido.cliente.nombre|truncatechars:20 }}</td>
+                                            <td>{{ pedido.sucursal.nombre }}</td>
+                                            <td>{{ pedido.vendedor.nombre }}</td>
+                                            <td>
+                                                <span class="badge-estado 
+                                                    {% if pedido.tipo_pedido == 'URGENCIA' %}badge-urgente
+                                                    {% elif pedido.tipo_pedido == 'REPOSICION' %}badge-reposicion
+                                                    {% else %}badge-normal{% endif %}">
+                                                    {{ pedido.get_tipo_pedido_display }}
+                                                </span>
+                                                {% if pedido.motivo %}
+                                                    <br><small class="text-muted">{{ pedido.get_motivo_display }}</small>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                <span class="badge-proceso">{{ pedido.get_tipo_proceso_display }}</span>
+                                                {% if pedido.valvula or pedido.gas_argon %}
+                                                    <br><small>{% if pedido.valvula %}🔧 V{% endif %}{% if pedido.gas_argon %} 🧪 A{% endif %}</small>
+                                                {% endif %}
+                                            </td>
+                                            <td>{{ pedido.fecha_creacion|date:"d/m/Y H:i" }}</td>
+                                            <td>
+                                                <div class="d-flex flex-wrap gap-1">
+                                                    {% if pedido.archivo_nota_venta %}
+                                                        <a href="{{ pedido.archivo_nota_venta.url }}" target="_blank" class="file-link pdf">
+                                                            <i class="fas fa-file-pdf"></i> NV
+                                                        </a>
+                                                    {% endif %}
+                                                    {% if pedido.archivo_nota_herraje %}
+                                                        <a href="{{ pedido.archivo_nota_herraje.url }}" target="_blank" class="file-link herraje">
+                                                            <i class="fas fa-file-pdf"></i> NH
+                                                        </a>
+                                                    {% endif %}
+                                                    {% for plano in pedido.planos.all|slice:":2" %}
+                                                        <a href="{{ plano.archivo.url }}" target="_blank" class="file-link image">
+                                                            <i class="fas fa-file-image"></i> P{{ forloop.counter }}
+                                                        </a>
+                                                    {% endfor %}
+                                                    {% if pedido.planos.count > 2 %}
+                                                        <span class="file-link" style="background:#f0f0f0; color:#666;">+{{ pedido.planos.count|add:"-2" }}</span>
+                                                    {% endif %}
+                                                </div>
+                                            </td>
+                                            <td>
+                                                {% if pedido.ultima_descarga %}
+                                                    <span class="badge-estado badge-descargado" 
+                                                          title="Descargado el {{ pedido.ultima_descarga.fecha_descarga|date:'d/m/Y H:i' }}">
+                                                        <i class="fas fa-check-circle me-1"></i>Descargado
+                                                    </span>
+                                                    {% if pedido.total_descargas > 1 %}
+                                                        <br><small class="text-muted">{{ pedido.total_descargas }} descargas</small>
+                                                    {% endif %}
+                                                    {% if pedido.id in ultimos_pedidos_descargados %}
+                                                        <br>
+                                                        <span class="badge-estado badge-ultima" title="Descargado en la última descarga">
+                                                            <i class="fas fa-clock me-1"></i>Última
+                                                        </span>
+                                                    {% endif %}
+                                                {% else %}
+                                                    <span class="badge-estado badge-no-descargado">
+                                                        <i class="fas fa-clock me-1"></i>Pendiente
+                                                    </span>
+                                                {% endif %}
+                                            </td>
+                                            <td style="text-align:center;">
+                                                <form method="post" action="{% url 'pedidos:eliminar_pedido' pedido.id %}"
+                                                      style="display:inline; margin:0; padding:0;"
+                                                      onsubmit="return confirm('⚠️ ¿Eliminar pedido {{ pedido.nota_venta }} de {{ pedido.cliente.nombre }}?\n\nEsta acción NO se puede deshacer.');">
+                                                    {% csrf_token %}
+                                                    <button type="submit" class="btn-eliminar" title="Eliminar pedido">
+                                                        <i class="fas fa-trash-alt"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ========== PAGINACIÓN ========== -->
+                    {% if page_obj.has_other_pages %}
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <div>
+                            <span class="text-muted small">
+                                Mostrando <strong>{{ page_obj.start_index }}</strong> - <strong>{{ page_obj.end_index }}</strong> 
+                                de <strong>{{ page_obj.paginator.count }}</strong> pedidos
+                            </span>
+                        </div>
+                        <nav aria-label="Navegación de páginas">
+                            <ul class="pagination pagination-sm mb-0">
+                                <!-- Primera página -->
+                                {% if page_obj.has_previous %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page=1{% if request.GET.urlencode %}&{{ request.GET.urlencode|cut:'page=' }}{% endif %}">
+                                            <i class="fas fa-angle-double-left"></i>
+                                        </a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.urlencode %}&{{ request.GET.urlencode|cut:'page=' }}{% endif %}">
+                                            <i class="fas fa-angle-left"></i>
+                                        </a>
+                                    </li>
+                                {% else %}
+                                    <li class="page-item disabled">
+                                        <span class="page-link"><i class="fas fa-angle-double-left"></i></span>
+                                    </li>
+                                    <li class="page-item disabled">
+                                        <span class="page-link"><i class="fas fa-angle-left"></i></span>
+                                    </li>
+                                {% endif %}
+
+                                <!-- Números de página -->
+                                {% for num in page_obj.paginator.page_range %}
+                                    {% if page_obj.number == num %}
+                                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                                    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                                        <li class="page-item">
+                                            <a class="page-link" href="?page={{ num }}{% if request.GET.urlencode %}&{{ request.GET.urlencode|cut:'page=' }}{% endif %}">
+                                                {{ num }}
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                {% endfor %}
+
+                                <!-- Última página -->
+                                {% if page_obj.has_next %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.urlencode %}&{{ request.GET.urlencode|cut:'page=' }}{% endif %}">
+                                            <i class="fas fa-angle-right"></i>
+                                        </a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.urlencode %}&{{ request.GET.urlencode|cut:'page=' }}{% endif %}">
+                                            <i class="fas fa-angle-double-right"></i>
+                                        </a>
+                                    </li>
+                                {% else %}
+                                    <li class="page-item disabled">
+                                        <span class="page-link"><i class="fas fa-angle-right"></i></span>
+                                    </li>
+                                    <li class="page-item disabled">
+                                        <span class="page-link"><i class="fas fa-angle-double-right"></i></span>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                    </div>
+                    {% endif %}
+                {% else %}
+                    <div class="empty-state">
+                        <span class="empty-icon"><i class="fas fa-inbox"></i></span>
+                        <h4>No hay pedidos registrados</h4>
+                        <p class="text-muted">
+                            {% if fecha_desde or fecha_hasta or nota_venta or cliente or vendedor_id or tipo_pedido or tipo_proceso %}
+                                No hay pedidos que coincidan con los filtros seleccionados.
+                            {% else %}
+                                Comienza creando tu primer pedido.
+                            {% endif %}
+                        </p>
+                        <a href="{% url 'pedidos:index' %}" class="btn btn-success">
+                            <i class="fas fa-plus-circle me-2"></i>Crear Pedido
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== SELECCIÓN DE PEDIDOS ==========
+    function actualizarContador() {
+        const checkboxes = document.querySelectorAll('.checkbox-pedido:checked');
+        const contador = document.getElementById('contadorSeleccionados');
+        const btnDescargar = document.getElementById('btnDescargarSeleccionados');
+        const inputHidden = document.getElementById('pedidosSeleccionadosInput');
+        
+        const ids = Array.from(checkboxes).map(cb => cb.value);
+        contador.textContent = `${ids.length} seleccionado${ids.length !== 1 ? 's' : ''}`;
+        btnDescargar.disabled = ids.length === 0;
+        inputHidden.value = ids.join(',');
+        
+        // Actualizar checkbox "Seleccionar todos"
+        const allCheckboxes = document.querySelectorAll('.checkbox-pedido');
+        const allChecked = document.querySelectorAll('.checkbox-pedido:checked');
+        const seleccionarTodos = document.getElementById('seleccionarTodosCheckbox');
+        if (allCheckboxes.length > 0) {
+            seleccionarTodos.checked = allCheckboxes.length === allChecked.length;
+            seleccionarTodos.indeterminate = allChecked.length > 0 && allChecked.length < allCheckboxes.length;
+        }
+    }
+
+    function toggleAllCheckboxes(checkbox) {
+        const checkboxes = document.querySelectorAll('.checkbox-pedido');
+        checkboxes.forEach(cb => cb.checked = checkbox.checked);
+        actualizarContador();
+    }
+
+    function seleccionarTodos() {
+        const checkbox = document.getElementById('seleccionarTodosCheckbox');
+        checkbox.checked = true;
+        toggleAllCheckboxes(checkbox);
+    }
+
+    function deseleccionarTodos() {
+        const checkbox = document.getElementById('seleccionarTodosCheckbox');
+        checkbox.checked = false;
+        toggleAllCheckboxes(checkbox);
+    }
+
+    // ========== ENVÍO DEL FORMULARIO ==========
+    document.getElementById('formDescargaSeleccionados').addEventListener('submit', function(e) {
+        const checkboxes = document.querySelectorAll('.checkbox-pedido:checked');
+        const ids = Array.from(checkboxes).map(cb => cb.value);
+        
+        if (ids.length === 0) {
+            e.preventDefault();
+            alert('Selecciona al menos un pedido para descargar');
+            return false;
+        }
+        
+        document.getElementById('pedidosSeleccionadosInput').value = ids.join(',');
+    });
+
+    // ========== EFECTO DE CARGA EN FILTROS ==========
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('formFiltros').addEventListener('submit', function(e) {
+            const btn = document.getElementById('btnFiltrar');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Filtrando...';
+            btn.disabled = true;
+        });
+    });
+</script>
+{% endblock %}

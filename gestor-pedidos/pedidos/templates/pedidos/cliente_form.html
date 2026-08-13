@@ -1,0 +1,574 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{% if cliente %}Editar{% else %}Nuevo{% endif %} Cliente{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ============================================
+       CLIENTE FORM - VERSION PREMIUM
+       ============================================ */
+
+    .form-card {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .card {
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+        border: none;
+        overflow: hidden;
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, #1a1a2e, #0f3460);
+        color: white;
+        border: none;
+        padding: 20px 28px;
+        border-radius: 16px 16px 0 0 !important;
+    }
+
+    .card-header h4 {
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin: 0;
+    }
+
+    .card-header h4 i {
+        color: #64b5f6;
+        margin-right: 12px;
+    }
+
+    .card-body {
+        padding: 30px !important;
+        background: #ffffff;
+    }
+
+    /* ----- CAMPOS ----- */
+    .form-label {
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: #1a1a2e;
+        margin-bottom: 6px;
+        letter-spacing: 0.3px;
+    }
+
+    .form-label i {
+        color: #0f3460;
+        margin-right: 6px;
+    }
+
+    .required-field::after {
+        content: " *";
+        color: #c62828;
+        font-weight: 700;
+    }
+
+    .form-control {
+        border: 2px solid #e8edf3;
+        border-radius: 12px;
+        padding: 11px 16px;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        background: #fafbfc;
+        color: #1a1a2e;
+    }
+
+    .form-control:focus {
+        border-color: #0f3460;
+        box-shadow: 0 0 0 4px rgba(15, 52, 96, 0.06);
+        background: #ffffff;
+    }
+
+    .form-control:hover {
+        border-color: #64b5f6;
+        background: #ffffff;
+    }
+
+    .form-control::placeholder {
+        color: #aab7c4;
+        font-weight: 300;
+    }
+
+    .form-text {
+        color: #95a5a6;
+        font-size: 0.75rem;
+        margin-top: 4px;
+    }
+
+    /* ----- BOTONES ----- */
+    .btn-guardar {
+        background: linear-gradient(135deg, #1a1a2e, #0f3460);
+        color: white;
+        border: none;
+        padding: 12px 32px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .btn-guardar:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(15, 52, 96, 0.25);
+        color: white;
+    }
+
+    .btn-cancelar {
+        background: #e8edf3;
+        color: #1a1a2e;
+        border: none;
+        padding: 12px 32px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+    }
+
+    .btn-cancelar:hover {
+        background: #d5dbe3;
+        transform: translateY(-3px);
+        color: #1a1a2e;
+        text-decoration: none;
+    }
+
+    .btn-volver {
+        background: #e8edf3;
+        color: #1a1a2e;
+        border: none;
+        padding: 8px 18px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        margin-bottom: 20px;
+    }
+
+    .btn-volver:hover {
+        background: #d5dbe3;
+        transform: translateY(-2px);
+        color: #1a1a2e;
+        text-decoration: none;
+    }
+
+    /* ----- TOAST ----- */
+    .toast-container-custom {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .toast-custom {
+        background: rgba(26, 26, 46, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 16px 22px;
+        color: white;
+        min-width: 300px;
+        max-width: 400px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        animation: slideInRight 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        cursor: pointer;
+        transition: opacity 0.4s ease;
+    }
+
+    .toast-custom .toast-title {
+        font-weight: 700;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .toast-custom .toast-message {
+        font-size: 0.85rem;
+        opacity: 0.85;
+        margin-top: 4px;
+        padding-left: 28px;
+    }
+
+    .toast-custom.success { border-left: 4px solid #2e7d32; }
+    .toast-custom.error { border-left: 4px solid #c62828; }
+    .toast-custom.warning { border-left: 4px solid #f57f17; }
+    .toast-custom.info { border-left: 4px solid #00838f; }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(80px);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    /* ===== VALIDACIÓN EN TIEMPO REAL ===== */
+    .is-valid {
+        border-color: #2e7d32 !important;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%232e7d32' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e") !important;
+        background-repeat: no-repeat !important;
+        background-position: right calc(0.375em + 0.1875rem) center !important;
+        background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem) !important;
+        padding-right: calc(1.5em + 0.75rem) !important;
+    }
+
+    .is-invalid {
+        border-color: #c62828 !important;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23c62828'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23c62828' stroke='none'/%3e%3c/svg%3e") !important;
+        background-repeat: no-repeat !important;
+        background-position: right calc(0.375em + 0.1875rem) center !important;
+        background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem) !important;
+        padding-right: calc(1.5em + 0.75rem) !important;
+    }
+
+    .feedback-valid {
+        color: #2e7d32;
+        font-size: 0.8rem;
+        margin-top: 4px;
+        display: none;
+    }
+
+    .feedback-invalid {
+        color: #c62828;
+        font-size: 0.8rem;
+        margin-top: 4px;
+        display: none;
+    }
+
+    .feedback-valid.show, .feedback-invalid.show {
+        display: block;
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 576px) {
+        .card-body {
+            padding: 20px !important;
+        }
+
+        .btn-guardar,
+        .btn-cancelar {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .d-flex.gap-2 {
+            flex-direction: column;
+            gap: 10px !important;
+        }
+
+        .toast-custom {
+            min-width: 0;
+            max-width: 100%;
+            padding: 14px 18px;
+            font-size: 0.85rem;
+            border-radius: 12px;
+        }
+
+        .toast-custom .toast-message {
+            padding-left: 0;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6 form-card">
+        <!-- ========== BOTÓN VOLVER ========== -->
+        <a href="{% url 'pedidos:lista_clientes' %}" class="btn-volver">
+            <i class="fas fa-arrow-left"></i> Volver a la lista
+        </a>
+
+        <!-- ========== CARD PRINCIPAL ========== -->
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-user-edit"></i>
+                    {% if cliente %}Editar{% else %}Nuevo{% endif %} Cliente
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="post" id="clienteForm" novalidate>
+                    {% csrf_token %}
+                    
+                    <div class="row g-3">
+                        <!-- Nombre -->
+                        <div class="col-12">
+                            <label for="nombre" class="form-label required-field">
+                                <i class="fas fa-user"></i>Nombre / Razón Social
+                            </label>
+                            <input type="text" class="form-control" id="nombre" name="nombre" 
+                                   value="{{ cliente.nombre|default:'' }}" 
+                                   placeholder="Ej: Empresa ABC" required>
+                            <div class="feedback-invalid" id="feedbackNombre">
+                                <i class="fas fa-exclamation-circle me-1"></i> El nombre es obligatorio
+                            </div>
+                        </div>
+                        
+                        <!-- RUT -->
+                        <div class="col-12">
+                            <label for="rut" class="form-label required-field">
+                                <i class="fas fa-id-card"></i>RUT
+                            </label>
+                            <input type="text" class="form-control" id="rut" name="rut" 
+                                   value="{{ cliente.rut|default:'' }}" 
+                                   placeholder="Ej: 76.123.456-7" required>
+                            <div class="feedback-invalid" id="feedbackRut">
+                                <i class="fas fa-exclamation-circle me-1"></i> RUT inválido
+                            </div>
+                            <div class="form-text">Formato: XX.XXX.XXX-X</div>
+                        </div>
+                        
+                        <!-- Dirección -->
+                        <div class="col-12">
+                            <label for="direccion" class="form-label">
+                                <i class="fas fa-map-marker-alt"></i>Dirección
+                            </label>
+                            <input type="text" class="form-control" id="direccion" name="direccion" 
+                                   value="{{ cliente.direccion|default:'' }}" 
+                                   placeholder="Calle, número, comuna">
+                        </div>
+                        
+                        <!-- Teléfono -->
+                        <div class="col-12">
+                            <label for="telefono" class="form-label">
+                                <i class="fas fa-phone"></i>Teléfono
+                            </label>
+                            <input type="text" class="form-control" id="telefono" name="telefono" 
+                                   value="{{ cliente.telefono|default:'' }}" 
+                                   placeholder="Ej: +569XXXXXXXX">
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn-guardar" id="btnGuardar">
+                            <i class="fas fa-save"></i> Guardar Cliente
+                        </button>
+                        <a href="{% url 'pedidos:lista_clientes' %}" class="btn-cancelar">
+                            <i class="fas fa-times"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== TOAST NOTIFICACIONES ========== -->
+<div class="toast-container-custom" id="toastContainer"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // ========== 1. VALIDACIÓN DEL RUT ==========
+        function validarRut(rut) {
+            const rutLimpio = rut.replace(/[.-]/g, '');
+            
+            if (rutLimpio.length < 2) return false;
+            
+            const cuerpo = rutLimpio.slice(0, -1);
+            const dv = rutLimpio.slice(-1).toUpperCase();
+            
+            let suma = 0;
+            let multiplo = 2;
+            
+            for (let i = cuerpo.length - 1; i >= 0; i--) {
+                suma += parseInt(cuerpo[i]) * multiplo;
+                multiplo = multiplo === 7 ? 2 : multiplo + 1;
+            }
+            
+            const dvEsperado = 11 - (suma % 11);
+            let dvCalculado = '';
+            
+            if (dvEsperado === 11) dvCalculado = '0';
+            else if (dvEsperado === 10) dvCalculado = 'K';
+            else dvCalculado = dvEsperado.toString();
+            
+            return dv === dvCalculado;
+        }
+
+        function formatearRut(rut) {
+            let rutLimpio = rut.replace(/[^0-9kK]/g, '');
+            
+            if (rutLimpio.length < 2) return rutLimpio;
+            
+            const cuerpo = rutLimpio.slice(0, -1);
+            const dv = rutLimpio.slice(-1);
+            
+            let formateado = '';
+            let contador = 0;
+            
+            for (let i = cuerpo.length - 1; i >= 0; i--) {
+                formateado = cuerpo[i] + formateado;
+                contador++;
+                if (contador === 3 && i !== 0) {
+                    formateado = '.' + formateado;
+                    contador = 0;
+                }
+            }
+            
+            return formateado + '-' + dv;
+        }
+
+        // ========== 2. AUTOCOMPLETAR RUT ==========
+        const rutInput = document.getElementById('rut');
+        const feedbackRut = document.getElementById('feedbackRut');
+        
+        rutInput.addEventListener('blur', function() {
+            const rut = this.value.trim();
+            if (rut) {
+                const rutLimpio = rut.replace(/[.-]/g, '');
+                if (rutLimpio.length >= 2) {
+                    this.value = formatearRut(rutLimpio);
+                }
+            }
+        });
+
+        rutInput.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9kK.-]/g, '');
+            
+            const rut = this.value.trim();
+            if (rut.length > 0) {
+                const rutLimpio = rut.replace(/[.-]/g, '');
+                if (rutLimpio.length >= 2) {
+                    if (validarRut(rut)) {
+                        this.classList.remove('is-invalid');
+                        this.classList.add('is-valid');
+                        feedbackRut.classList.remove('show');
+                    } else {
+                        this.classList.remove('is-valid');
+                        this.classList.add('is-invalid');
+                        feedbackRut.classList.add('show');
+                    }
+                }
+            } else {
+                this.classList.remove('is-valid', 'is-invalid');
+                feedbackRut.classList.remove('show');
+            }
+        });
+
+        // ========== 3. VALIDACIÓN DEL NOMBRE ==========
+        const nombreInput = document.getElementById('nombre');
+        const feedbackNombre = document.getElementById('feedbackNombre');
+
+        nombreInput.addEventListener('input', function() {
+            const nombre = this.value.trim();
+            if (nombre.length === 0) {
+                this.classList.remove('is-valid');
+                this.classList.add('is-invalid');
+                feedbackNombre.classList.add('show');
+            } else {
+                this.classList.remove('is-invalid');
+                this.classList.add('is-valid');
+                feedbackNombre.classList.remove('show');
+            }
+        });
+
+        nombreInput.addEventListener('blur', function() {
+            if (this.value.trim() === '') {
+                this.classList.remove('is-valid');
+                this.classList.add('is-invalid');
+                feedbackNombre.classList.add('show');
+            }
+        });
+
+        // ========== 4. VALIDACIÓN DEL FORMULARIO ==========
+        document.getElementById('clienteForm').addEventListener('submit', function(e) {
+            const nombre = document.getElementById('nombre').value.trim();
+            const rut = document.getElementById('rut').value.trim();
+            
+            let errores = false;
+            
+            if (!nombre) {
+                errores = true;
+                document.getElementById('nombre').classList.add('is-invalid');
+                feedbackNombre.classList.add('show');
+                document.getElementById('nombre').focus();
+            }
+            
+            if (!rut) {
+                errores = true;
+                document.getElementById('rut').classList.add('is-invalid');
+                feedbackRut.textContent = '⚠️ El RUT es obligatorio';
+                feedbackRut.classList.add('show');
+            } else if (!validarRut(rut)) {
+                errores = true;
+                document.getElementById('rut').classList.add('is-invalid');
+                feedbackRut.textContent = '⚠️ RUT inválido';
+                feedbackRut.classList.add('show');
+            }
+            
+            if (errores) {
+                e.preventDefault();
+                showToast('Error', 'Corrige los campos marcados en rojo', 'error');
+                return false;
+            }
+            
+            // Efecto de carga
+            const btn = document.getElementById('btnGuardar');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Guardando...';
+            btn.disabled = true;
+        });
+
+        // ========== 5. MOSTRAR TOAST ==========
+        function showToast(title, message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            
+            const toast = document.createElement('div');
+            toast.className = `toast-custom ${type}`;
+            toast.innerHTML = `
+                <div class="toast-title">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'} me-2"></i>
+                    ${title}
+                </div>
+                <div class="toast-message">${message}</div>
+            `;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.5s ease';
+                setTimeout(() => toast.remove(), 500);
+            }, 5000);
+            
+            toast.addEventListener('click', () => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.5s ease';
+                setTimeout(() => toast.remove(), 500);
+            });
+        }
+
+        // ========== 6. MOSTRAR MENSAJES DE DJANGO COMO TOAST ==========
+        {% if messages %}
+            {% for message in messages %}
+                showToast(
+                    '{{ message.tags|capfirst }}',
+                    '{{ message|escapejs }}',
+                    '{{ message.tags }}'
+                );
+            {% endfor %}
+        {% endif %}
+    });
+</script>
+{% endblock %}

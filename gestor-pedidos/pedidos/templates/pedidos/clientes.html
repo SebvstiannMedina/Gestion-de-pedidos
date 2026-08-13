@@ -1,0 +1,745 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Gestión de Clientes{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ============================================
+       CLIENTES - VERSION PREMIUM
+       ============================================ */
+
+    /* ----- ESTADÍSTICAS ----- */
+    .stats-clientes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+        margin-bottom: 25px;
+    }
+
+    .stat-cliente {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 18px 22px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        border: 1px solid #e8edf3;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .stat-cliente:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(15, 52, 96, 0.08);
+        border-color: #0f3460;
+    }
+
+    .stat-cliente .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        flex-shrink: 0;
+    }
+
+    .stat-cliente .stat-icon.purple { background: #f3e5f5; color: #6c3483; }
+    .stat-cliente .stat-icon.green { background: #e8f5e9; color: #2e7d32; }
+    .stat-cliente .stat-icon.blue { background: #e3f2fd; color: #0f3460; }
+    .stat-cliente .stat-icon.orange { background: #fff3e0; color: #f57f17; }
+
+    .stat-cliente .stat-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .stat-cliente .stat-number {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: #1a1a2e;
+        line-height: 1.1;
+    }
+
+    .stat-cliente .stat-label {
+        font-size: 0.7rem;
+        color: #7f8c8d;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        font-weight: 600;
+    }
+
+    /* ----- BÚSQUEDA ----- */
+    .search-box {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .search-box .form-control {
+        border-radius: 12px;
+        border: 2px solid #e8edf3;
+        padding: 10px 16px;
+        font-size: 0.9rem;
+        background: #fafbfc;
+        transition: all 0.3s ease;
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .search-box .form-control:focus {
+        border-color: #0f3460;
+        box-shadow: 0 0 0 4px rgba(15, 52, 96, 0.06);
+        background: #ffffff;
+    }
+
+    .search-box .form-control::placeholder {
+        color: #aab7c4;
+    }
+
+    .search-box .btn-buscar {
+        background: linear-gradient(135deg, #1a1a2e, #0f3460);
+        color: white;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .search-box .btn-buscar:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(15, 52, 96, 0.25);
+    }
+
+    .search-box .btn-limpiar {
+        background: #e8edf3;
+        color: #1a1a2e;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .search-box .btn-limpiar:hover {
+        background: #d5dbe3;
+        transform: translateY(-2px);
+    }
+
+    /* ----- TABLA ----- */
+    .table-wrap {
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid #e8edf3;
+    }
+
+    .table-clientes {
+        font-size: 0.88rem;
+        margin: 0;
+        width: 100%;
+    }
+
+    .table-clientes thead th {
+        background: linear-gradient(135deg, #1a1a2e, #0f3460);
+        color: white;
+        border: none;
+        padding: 14px 16px;
+        font-weight: 700;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        white-space: nowrap;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .table-clientes tbody td {
+        padding: 12px 16px;
+        vertical-align: middle;
+        border-bottom: 1px solid #f0f4f8;
+        background: #ffffff;
+    }
+
+    .table-clientes tbody tr {
+        transition: all 0.2s ease;
+    }
+
+    .table-clientes tbody tr:hover td {
+        background: #f8fafc;
+    }
+
+    .table-clientes .badge-id {
+        background: #e8edf3;
+        color: #1a1a2e;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+    }
+
+    .table-clientes .text-truncate {
+        max-width: 150px;
+        display: inline-block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* ----- BOTONES ACCIÓN ----- */
+    .btn-accion-cliente {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.25s ease;
+        border: none;
+        font-size: 0.8rem;
+        cursor: pointer;
+    }
+
+    .btn-accion-cliente:hover {
+        transform: translateY(-2px) scale(1.05);
+    }
+
+    .btn-accion-cliente.editar {
+        background: #e3f2fd;
+        color: #0f3460;
+    }
+
+    .btn-accion-cliente.editar:hover {
+        background: #0f3460;
+        color: white;
+        box-shadow: 0 4px 15px rgba(15, 52, 96, 0.25);
+    }
+
+    .btn-accion-cliente.eliminar {
+        background: #ffebee;
+        color: #c62828;
+    }
+
+    .btn-accion-cliente.eliminar:hover {
+        background: #c62828;
+        color: white;
+        box-shadow: 0 4px 15px rgba(198, 40, 40, 0.25);
+    }
+
+    /* ----- BOTONES HEADER ----- */
+    .btn-volver {
+        background: linear-gradient(135deg, #6c757d, #495057);
+        color: white;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        margin-bottom: 20px;
+    }
+
+    .btn-volver:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(108, 117, 125, 0.3);
+        color: white;
+        text-decoration: none;
+    }
+
+    .btn-nuevo-cliente {
+        background: linear-gradient(135deg, #2e7d32, #1b5e20);
+        color: white;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+
+    .btn-nuevo-cliente:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(46, 125, 50, 0.3);
+        color: white;
+        text-decoration: none;
+    }
+
+    /* ----- EMPTY STATE ----- */
+    .empty-state {
+        text-align: center;
+        padding: 50px 20px;
+    }
+
+    .empty-state .empty-icon {
+        font-size: 4rem;
+        color: #d0d7e2;
+        margin-bottom: 16px;
+        display: block;
+    }
+
+    .empty-state h4 {
+        color: #1a1a2e;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .empty-state p {
+        color: #95a5a6;
+        max-width: 400px;
+        margin: 0 auto 20px;
+    }
+
+    .empty-state .btn-crear {
+        background: linear-gradient(135deg, #2e7d32, #1b5e20);
+        color: white;
+        border: none;
+        padding: 12px 32px;
+        border-radius: 12px;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+    }
+
+    .empty-state .btn-crear:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(46, 125, 50, 0.3);
+        color: white;
+        text-decoration: none;
+    }
+
+    /* ----- TOAST ----- */
+    .toast-container-custom {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .toast-custom {
+        background: rgba(26, 26, 46, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 16px 22px;
+        color: white;
+        min-width: 300px;
+        max-width: 400px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        animation: slideInRight 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        cursor: pointer;
+        transition: opacity 0.4s ease;
+    }
+
+    .toast-custom .toast-title {
+        font-weight: 700;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .toast-custom .toast-message {
+        font-size: 0.85rem;
+        opacity: 0.85;
+        margin-top: 4px;
+        padding-left: 28px;
+    }
+
+    .toast-custom.success { border-left: 4px solid #2e7d32; }
+    .toast-custom.error { border-left: 4px solid #c62828; }
+    .toast-custom.warning { border-left: 4px solid #f57f17; }
+    .toast-custom.info { border-left: 4px solid #00838f; }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(80px);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 768px) {
+        .stats-clientes {
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .stat-cliente {
+            padding: 14px 16px;
+        }
+
+        .stat-cliente .stat-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+        }
+
+        .stat-cliente .stat-number {
+            font-size: 1.3rem;
+        }
+
+        .search-box {
+            flex-direction: column;
+        }
+
+        .search-box .form-control {
+            min-width: 100%;
+        }
+
+        .search-box .btn-buscar,
+        .search-box .btn-limpiar {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .table-clientes {
+            font-size: 0.78rem;
+        }
+
+        .table-clientes thead th,
+        .table-clientes tbody td {
+            padding: 8px 10px;
+        }
+
+        .btn-accion-cliente {
+            width: 30px;
+            height: 30px;
+            font-size: 0.7rem;
+        }
+
+        .toast-custom {
+            min-width: 0;
+            max-width: 100%;
+            padding: 14px 18px;
+            font-size: 0.85rem;
+            border-radius: 12px;
+        }
+
+        .toast-custom .toast-message {
+            padding-left: 0;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .stats-clientes {
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .stat-cliente {
+            padding: 10px 12px;
+            border-radius: 12px;
+            gap: 10px;
+        }
+
+        .stat-cliente .stat-icon {
+            width: 34px;
+            height: 34px;
+            font-size: 1rem;
+            border-radius: 10px;
+        }
+
+        .stat-cliente .stat-number {
+            font-size: 1.1rem;
+        }
+
+        .stat-cliente .stat-label {
+            font-size: 0.6rem;
+        }
+
+        .table-clientes {
+            font-size: 0.7rem;
+        }
+
+        .table-clientes thead th,
+        .table-clientes tbody td {
+            padding: 6px 8px;
+        }
+
+        .btn-accion-cliente {
+            width: 26px;
+            height: 26px;
+            font-size: 0.6rem;
+            border-radius: 6px;
+        }
+
+        .btn-volver,
+        .btn-nuevo-cliente {
+            font-size: 0.75rem;
+            padding: 6px 14px;
+        }
+
+        .toast-custom {
+            padding: 12px 16px;
+            font-size: 0.8rem;
+            min-width: 0;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 3rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <!-- ========== BOTÓN VOLVER ========== -->
+        <a href="{% url 'pedidos:index' %}" class="btn-volver">
+            <i class="fas fa-arrow-left"></i> Volver al Formulario
+        </a>
+
+        <!-- ========== CARD PRINCIPAL ========== -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <h4 class="mb-0">
+                    <i class="fas fa-users me-2"></i>Gestión de Clientes
+                </h4>
+                <a href="{% url 'pedidos:crear_cliente' %}" class="btn-nuevo-cliente">
+                    <i class="fas fa-plus-circle"></i> Nuevo Cliente
+                </a>
+            </div>
+            <div class="card-body">
+                <!-- ========== ESTADÍSTICAS ========== -->
+                <div class="stats-clientes">
+                    <div class="stat-cliente">
+                        <div class="stat-icon purple"><i class="fas fa-users"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number">{{ clientes|length }}</div>
+                            <div class="stat-label">Total Clientes</div>
+                        </div>
+                    </div>
+                    <div class="stat-cliente">
+                        <div class="stat-icon green"><i class="fas fa-user-check"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number">{{ clientes|length }}</div>
+                            <div class="stat-label">Activos</div>
+                        </div>
+                    </div>
+                    <div class="stat-cliente">
+                        <div class="stat-icon blue"><i class="fas fa-calendar-day"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number">{% now "d/m/Y" %}</div>
+                            <div class="stat-label">Fecha Actual</div>
+                        </div>
+                    </div>
+                    <div class="stat-cliente">
+                        <div class="stat-icon orange"><i class="fas fa-clock"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number">{% now "H:i" %}</div>
+                            <div class="stat-label">Hora Actual</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== BÚSQUEDA ========== -->
+                <div class="search-box">
+                    <input type="text" id="buscarCliente" class="form-control" 
+                           placeholder="🔍 Buscar cliente por nombre, RUT o teléfono..." 
+                           onkeyup="filtrarClientes()">
+                    <button class="btn-buscar" onclick="filtrarClientes()">
+                        <i class="fas fa-search"></i> Buscar
+                    </button>
+                    <button class="btn-limpiar" onclick="limpiarBusqueda()">
+                        <i class="fas fa-times"></i> Limpiar
+                    </button>
+                </div>
+
+                <!-- ========== TABLA ========== -->
+                <div class="table-wrap">
+                    <div class="table-responsive">
+                        <table class="table table-clientes" id="tablaClientes">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>RUT</th>
+                                    <th>Dirección</th>
+                                    <th>Teléfono</th>
+                                    <th style="text-align:center; min-width:80px;">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for cliente in clientes %}
+                                <tr>
+                                    <td><span class="badge-id">#{{ cliente.id }}</span></td>
+                                    <td>
+                                        <strong>{{ cliente.nombre }}</strong>
+                                    </td>
+                                    <td>{{ cliente.rut }}</td>
+                                    <td>
+                                        <span class="text-truncate" title="{{ cliente.direccion|default:'-' }}">
+                                            {{ cliente.direccion|default:"-" }}
+                                        </span>
+                                    </td>
+                                    <td>{{ cliente.telefono|default:"-" }}</td>
+                                    <td style="text-align:center; white-space:nowrap;">
+                                        <div class="d-flex gap-1 justify-content-center">
+                                            <a href="{% url 'pedidos:editar_cliente' cliente.id %}" 
+                                               class="btn-accion-cliente editar" title="Editar cliente">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <button type="button" 
+                                                    class="btn-accion-cliente eliminar btn-eliminar" 
+                                                    data-cliente-id="{{ cliente.id }}"
+                                                    data-cliente-nombre="{{ cliente.nombre }}"
+                                                    title="Eliminar cliente">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6">
+                                        <div class="empty-state">
+                                            <span class="empty-icon"><i class="fas fa-inbox"></i></span>
+                                            <h4>No hay clientes registrados</h4>
+                                            <p class="text-muted">Comienza agregando tu primer cliente para poder crear pedidos.</p>
+                                            <a href="{% url 'pedidos:crear_cliente' %}" class="btn-crear">
+                                                <i class="fas fa-plus-circle"></i> Agregar Cliente
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== FORMULARIO OCULTO PARA ELIMINAR ========== -->
+<form id="formEliminar" method="post" style="display:none;">
+    {% csrf_token %}
+</form>
+
+<!-- ========== TOAST NOTIFICACIONES ========== -->
+<div class="toast-container-custom" id="toastContainer"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // ========== 1. BUSCAR CLIENTES ==========
+        window.filtrarClientes = function() {
+            const filtro = document.getElementById('buscarCliente').value.toLowerCase().trim();
+            const filas = document.querySelectorAll('#tablaClientes tbody tr');
+            
+            filas.forEach(fila => {
+                const texto = fila.textContent.toLowerCase();
+                if (filtro === '' || texto.includes(filtro)) {
+                    fila.style.display = '';
+                } else {
+                    fila.style.display = 'none';
+                }
+            });
+        };
+
+        window.limpiarBusqueda = function() {
+            document.getElementById('buscarCliente').value = '';
+            filtrarClientes();
+            document.getElementById('buscarCliente').focus();
+        };
+
+        // ========== 2. BUSCAR CON ENTER ==========
+        document.getElementById('buscarCliente').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                filtrarClientes();
+            }
+        });
+
+        // ========== 3. ELIMINAR CLIENTE ==========
+        const botonesEliminar = document.querySelectorAll('.btn-eliminar');
+        
+        botonesEliminar.forEach(function(boton) {
+            boton.addEventListener('click', function() {
+                const id = this.getAttribute('data-cliente-id');
+                const nombre = this.getAttribute('data-cliente-nombre');
+                
+                if (confirm('⚠️ ¿Estás seguro de eliminar el cliente "' + nombre + '"?\n\nEsta acción no se puede deshacer.')) {
+                    const form = document.getElementById('formEliminar');
+                    form.action = '/clientes/eliminar/' + id + '/';
+                    form.submit();
+                }
+            });
+        });
+
+        // ========== 4. MOSTRAR TOAST ==========
+        function showToast(title, message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            
+            const toast = document.createElement('div');
+            toast.className = `toast-custom ${type}`;
+            toast.innerHTML = `
+                <div class="toast-title">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'} me-2"></i>
+                    ${title}
+                </div>
+                <div class="toast-message">${message}</div>
+            `;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.5s ease';
+                setTimeout(() => toast.remove(), 500);
+            }, 5000);
+            
+            toast.addEventListener('click', () => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.5s ease';
+                setTimeout(() => toast.remove(), 500);
+            });
+        }
+
+        // ========== 5. MOSTRAR MENSAJES DE DJANGO COMO TOAST ==========
+        {% if messages %}
+            {% for message in messages %}
+                showToast(
+                    '{{ message.tags|capfirst }}',
+                    '{{ message|escapejs }}',
+                    '{{ message.tags }}'
+                );
+            {% endfor %}
+        {% endif %}
+    });
+</script>
+{% endblock %}

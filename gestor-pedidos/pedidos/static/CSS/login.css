@@ -1,0 +1,677 @@
+/* ============================================
+   LOGIN DEFINITIVO - EMPRESA DE VIDRIOS
+   DISEÑO: MODERNO CON PARTÍCULAS Y EFECTO VIDRIO
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+    overflow: hidden;
+    background: #0a0a1a;
+    
+    /* ===== FONDO PRINCIPAL CON DEGRADADO DINÁMICO ===== */
+    background: 
+        radial-gradient(ellipse at 20% 50%, rgba(15, 52, 96, 0.6) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(26, 26, 46, 0.6) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 100%, rgba(100, 181, 246, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 0%, rgba(100, 181, 246, 0.08) 0%, transparent 50%),
+        linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 40%, #16213e 70%, #0f3460 100%);
+    
+    /* ===== PATRÓN DE VIDRIO SUTIL ===== */
+    background-image: 
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 30px,
+            rgba(255, 255, 255, 0.005) 30px,
+            rgba(255, 255, 255, 0.005) 31px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 30px,
+            rgba(255, 255, 255, 0.005) 30px,
+            rgba(255, 255, 255, 0.005) 31px
+        ),
+        radial-gradient(ellipse at 20% 50%, rgba(15, 52, 96, 0.6) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(26, 26, 46, 0.6) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 100%, rgba(100, 181, 246, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 0%, rgba(100, 181, 246, 0.08) 0%, transparent 50%),
+        linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 40%, #16213e 70%, #0f3460 100%);
+}
+
+/* ============================================
+   PARTÍCULAS FLOTANTES
+   ============================================ */
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+@keyframes floatParticle {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.3;
+    }
+    25% {
+        transform: translate(50px, -30px) scale(1.5);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translate(-30px, 40px) scale(0.8);
+        opacity: 0.2;
+    }
+    75% {
+        transform: translate(20px, -20px) scale(1.2);
+        opacity: 0.6;
+    }
+}
+
+/* ============================================
+   DECORACIÓN DE FONDO - CÍRCULOS
+   ============================================ */
+.bg-decoration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    animation: floatCircle 30s ease-in-out infinite;
+}
+
+.circle-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(15, 52, 96, 0.2), transparent 70%);
+    top: -15%;
+    right: -5%;
+    animation-delay: 0s;
+}
+
+.circle-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(26, 26, 46, 0.15), transparent 70%);
+    bottom: -20%;
+    left: -10%;
+    animation-delay: -8s;
+}
+
+.circle-3 {
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(100, 181, 246, 0.06), transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: -15s;
+    animation: pulseCircle 12s ease-in-out infinite;
+}
+
+.circle-4 {
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(15, 52, 96, 0.15), transparent 70%);
+    bottom: 25%;
+    right: 10%;
+    animation-delay: -4s;
+    animation-duration: 25s;
+}
+
+.circle-5 {
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(100, 181, 246, 0.05), transparent 70%);
+    top: 15%;
+    left: 8%;
+    animation-delay: -12s;
+    animation-duration: 22s;
+}
+
+.circle-6 {
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(26, 26, 46, 0.1), transparent 70%);
+    top: 60%;
+    left: 5%;
+    animation-delay: -6s;
+    animation-duration: 28s;
+}
+
+@keyframes floatCircle {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    25% {
+        transform: translate(60px, -50px) scale(1.05);
+    }
+    50% {
+        transform: translate(-30px, 40px) scale(0.95);
+    }
+    75% {
+        transform: translate(40px, 30px) scale(1.02);
+    }
+}
+
+@keyframes pulseCircle {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(2);
+        opacity: 0.05;
+    }
+}
+
+/* ============================================
+   LÍNEAS DE VIDRIO DECORATIVAS
+   ============================================ */
+.glass-line {
+    position: absolute;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.02), transparent);
+    height: 1px;
+    animation: slideLine 20s ease-in-out infinite;
+}
+
+.glass-line-1 {
+    width: 60%;
+    top: 20%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.glass-line-2 {
+    width: 40%;
+    top: 60%;
+    left: 30%;
+    animation-delay: -7s;
+}
+
+.glass-line-3 {
+    width: 50%;
+    top: 80%;
+    left: 25%;
+    animation-delay: -14s;
+}
+
+@keyframes slideLine {
+    0%, 100% {
+        transform: translateX(-100%) scaleX(0.5);
+        opacity: 0;
+    }
+    50% {
+        transform: translateX(100%) scaleX(1);
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   CONTENEDOR PRINCIPAL
+   ============================================ */
+.login-container {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    z-index: 1;
+}
+
+/* ============================================
+   TARJETA DE LOGIN - GLASS PREMIUM
+   ============================================ */
+.login-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    border-radius: 28px;
+    padding: 42px 38px;
+    box-shadow: 
+        0 8px 60px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.login-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.02), transparent 60%);
+    pointer-events: none;
+}
+
+.login-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.06), transparent);
+}
+
+.login-card:hover {
+    box-shadow: 
+        0 12px 80px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.06);
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   HEADER DEL LOGIN
+   ============================================ */
+.login-header {
+    margin-bottom: 32px;
+}
+
+.logo-wrapper {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.4), rgba(15, 52, 96, 0.3));
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.logo-wrapper::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(100, 181, 246, 0.1), transparent, rgba(100, 181, 246, 0.05));
+    z-index: -1;
+}
+
+.logo-wrapper:hover {
+    transform: scale(1.05) rotate(-2deg);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.login-icon {
+    font-size: 3.2rem;
+    background: linear-gradient(135deg, #64b5f6, #42a5f5, #1a237e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 10px rgba(100, 181, 246, 0.2));
+}
+
+.login-header h2 {
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1.9rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+    color: rgba(255, 255, 255, 0.25);
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    font-weight: 300;
+}
+
+/* ============================================
+   CAMPOS DE FORMULARIO
+   ============================================ */
+.form-label {
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+}
+
+.form-label i {
+    color: #64b5f6;
+}
+
+.input-group-text {
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.3);
+    padding: 11px 16px;
+    border-radius: 14px 0 0 14px;
+    transition: all 0.3s ease;
+}
+
+.form-control {
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+    padding: 11px 16px;
+    font-size: 0.95rem;
+    border-radius: 0 14px 14px 0;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: #64b5f6;
+    box-shadow: 0 0 0 4px rgba(100, 181, 246, 0.06);
+    color: #ffffff;
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.12);
+    font-weight: 300;
+}
+
+.input-group:focus-within .input-group-text {
+    border-color: #64b5f6;
+    color: #64b5f6;
+    background: rgba(100, 181, 246, 0.05);
+}
+
+.toggle-password {
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 0 14px 14px 0;
+    padding: 11px 16px;
+}
+
+.toggle-password:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #64b5f6;
+}
+
+.password-hint {
+    margin-top: 6px;
+    display: none;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.25);
+}
+
+/* ============================================
+   OPCIONES ADICIONALES
+   ============================================ */
+.form-check-input {
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.form-check-input:checked {
+    background-color: #64b5f6;
+    border-color: #64b5f6;
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 4px rgba(100, 181, 246, 0.08);
+}
+
+.form-check-label {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.forgot-link {
+    color: rgba(255, 255, 255, 0.25);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.forgot-link:hover {
+    color: #64b5f6;
+}
+
+/* ============================================
+   BOTÓN DE LOGIN
+   ============================================ */
+.btn-primary {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 60%, #1a237e 100%);
+    border: none;
+    color: white;
+    padding: 13px;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 14px;
+    width: 100%;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    box-shadow: 0 4px 20px rgba(15, 52, 96, 0.2);
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    transition: left 0.6s ease;
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 35px rgba(15, 52, 96, 0.35);
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 70%, #1a237e 100%);
+}
+
+.btn-primary:active::after {
+    width: 350px;
+    height: 350px;
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    transform: none;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.login-footer {
+    text-align: center;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.login-footer p {
+    color: rgba(255, 255, 255, 0.15);
+    font-size: 0.8rem;
+    margin: 0;
+}
+
+.contact-link {
+    color: #64b5f6;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.contact-link:hover {
+    color: #90caf9;
+    text-decoration: underline;
+}
+
+.version {
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.04);
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+}
+
+/* ============================================
+   ALERTAS
+   ============================================ */
+.alert {
+    border-radius: 14px;
+    border: none;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-size: 0.85rem;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.alert-success {
+    background: rgba(46, 125, 50, 0.12);
+    color: #81c784;
+    border-left: 4px solid #2e7d32;
+}
+
+.alert-danger {
+    background: rgba(198, 40, 40, 0.12);
+    color: #ef9a9a;
+    border-left: 4px solid #c62828;
+}
+
+.alert-warning {
+    background: rgba(245, 127, 23, 0.12);
+    color: #ffcc80;
+    border-left: 4px solid #f57f17;
+}
+
+.alert-info {
+    background: rgba(0, 131, 143, 0.12);
+    color: #80deea;
+    border-left: 4px solid #00838f;
+}
+
+.alert i {
+    color: inherit;
+}
+
+.alert .btn-close {
+    filter: invert(1);
+    opacity: 0.15;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 30px 22px;
+        border-radius: 22px;
+    }
+    
+    .login-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .logo-wrapper {
+        padding: 16px;
+    }
+    
+    .login-icon {
+        font-size: 2.6rem;
+    }
+    
+    .form-control {
+        font-size: 0.9rem;
+        padding: 9px 14px;
+    }
+    
+    .btn-primary {
+        padding: 11px;
+        font-size: 0.9rem;
+    }
+    
+    .forgot-link {
+        font-size: 0.75rem;
+    }
+    
+    .circle-1 {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .circle-2 {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .circle-3 {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .circle-4 {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+@media (max-width: 360px) {
+    .login-card {
+        padding: 24px 16px;
+        border-radius: 18px;
+    }
+    
+    .login-header h2 {
+        font-size: 1.3rem;
+    }
+    
+    .subtitle {
+        font-size: 0.75rem;
+    }
+}

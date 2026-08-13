@@ -1,0 +1,189 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Gestor de Pedidos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+    <!-- ========== FONDO CON PARTÍCULAS ========== -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- ========== DECORACIÓN DE FONDO ========== -->
+    <div class="bg-decoration">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+        <div class="circle circle-4"></div>
+        <div class="circle circle-5"></div>
+        <div class="circle circle-6"></div>
+        <!-- Líneas de vidrio decorativas -->
+        <div class="glass-line glass-line-1"></div>
+        <div class="glass-line glass-line-2"></div>
+        <div class="glass-line glass-line-3"></div>
+    </div>
+
+    <!-- ========== TARJETA DE LOGIN ========== -->
+    <div class="login-container">
+        <div class="login-card">
+            <!-- Logo y Título -->
+            <div class="text-center login-header">
+                <div class="logo-wrapper">
+                    <i class="fas fa-clipboard-list login-icon"></i>
+                </div>
+                <h2>Gestor de Pedidos</h2>
+                <p class="subtitle">Sistema de Gestión de Pedidos</p>
+            </div>
+
+            <!-- Mensajes -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                        <i class="fas fa-{% if message.tags == 'success' %}check-circle{% else %}exclamation-circle{% endif %} me-2"></i>
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% if form.errors %}
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    Usuario o contraseña incorrectos. Por favor, intenta de nuevo.
+                </div>
+            {% endif %}
+
+            <form method="post" id="loginForm">
+                {% csrf_token %}
+                
+                <!-- Usuario -->
+                <div class="mb-3">
+                    <label for="username" class="form-label">
+                        <i class="fas fa-user me-1"></i>Usuario
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                        <input type="text" name="username" id="username" class="form-control" 
+                               placeholder="Ingresa tu usuario" required autofocus>
+                    </div>
+                </div>
+
+                <!-- Contraseña -->
+                <div class="mb-3">
+                    <label for="password" class="form-label">
+                        <i class="fas fa-lock me-1"></i>Contraseña
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                        <input type="password" name="password" id="password" class="form-control" 
+                               placeholder="Ingresa tu contraseña" required>
+                        <button type="button" class="input-group-text toggle-password" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-hint" id="passwordHint">
+                        <small>La contraseña debe tener al menos 8 caracteres</small>
+                    </div>
+                </div>
+
+                <!-- Opciones -->
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="rememberMe" name="remember_me">
+                        <label class="form-check-label" for="rememberMe">
+                            Recordarme
+                        </label>
+                    </div>
+                    <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>¿No tienes cuenta? <a href="#" class="contact-link">Contacta al administrador</a></p>
+                <div class="version">v2.0.0</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ========== PARTÍCULAS ANIMADAS ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 80;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 4 + 1;
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 10;
+                
+                particle.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    background: rgba(255, 255, 255, ${Math.random() * 0.3 + 0.1});
+                    border-radius: 50%;
+                    left: ${x}%;
+                    top: ${y}%;
+                    animation: floatParticle ${duration}s ease-in-out ${delay}s infinite;
+                    pointer-events: none;
+                `;
+                
+                particlesContainer.appendChild(particle);
+            }
+
+            // ========== MOSTRAR/OCULTAR CONTRASEÑA ==========
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+            const passwordHint = document.getElementById('passwordHint');
+
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-eye');
+                icon.classList.toggle('fa-eye-slash');
+                
+                passwordHint.style.display = type === 'text' ? 'block' : 'none';
+            });
+
+            // ========== VALIDACIÓN ==========
+            passwordInput.addEventListener('input', function() {
+                const value = this.value;
+                
+                if (value.length > 0 && value.length < 8) {
+                    passwordHint.innerHTML = '<small style="color: #ef9a9a;">⚠️ La contraseña debe tener al menos 8 caracteres</small>';
+                    passwordHint.style.display = 'block';
+                } else if (value.length >= 8) {
+                    passwordHint.innerHTML = '<small style="color: #81c784;">✅ Contraseña válida</small>';
+                    passwordHint.style.display = 'block';
+                } else {
+                    passwordHint.style.display = 'none';
+                }
+            });
+
+            // ========== EFECTO DE CARGA ==========
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                const btn = this.querySelector('.btn-primary');
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Ingresando...';
+                btn.disabled = true;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Administrar Vendedores - Gestor de Pedidos{% endblock %}
+
+{% block extra_css %}
+<style>
+    .table-vendedores th {
+        background: linear-gradient(135deg, #1a1a2e, #0f3460);
+        color: white;
+        border: none;
+        padding: 12px 15px;
+    }
+    .table-vendedores td {
+        vertical-align: middle;
+        padding: 12px 15px;
+    }
+    .table-vendedores tr:hover {
+        background: rgba(15, 52, 96, 0.03);
+    }
+    .badge-activo {
+        background: #2e7d32;
+        color: white;
+        padding: 5px 14px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+    }
+    .badge-inactivo {
+        background: #c62828;
+        color: white;
+        padding: 5px 14px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+    }
+    .badge-sin-usuario {
+        background: #f57f17;
+        color: white;
+        padding: 5px 14px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+    }
+    .badge-admin {
+        background: #6c3483;
+        color: white;
+        padding: 5px 14px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+    }
+    .password-display {
+        background: #1a1a2e;
+        color: #64b5f6;
+        padding: 4px 14px;
+        border-radius: 6px;
+        font-family: 'Courier New', monospace;
+        font-size: 1rem;
+        letter-spacing: 1px;
+        font-weight: bold;
+    }
+    .btn-group-sm .btn {
+        padding: 5px 10px;
+        font-size: 0.75rem;
+    }
+    .btn-crear {
+        background: linear-gradient(135deg, #2e7d32, #1b5e20);
+        color: white;
+        border: none;
+        padding: 8px 20px;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+    .btn-crear:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div>
+                <h4 class="mb-0">
+                    <i class="fas fa-users-cog me-2"></i>Administrar Vendedores
+                </h4>
+                <small class="text-muted" style="color: rgba(255,255,255,0.5) !important;">
+                    Gestión de cuentas y contraseñas de vendedores
+                </small>
+            </div>
+            <!-- ========== BOTÓN CREAR VENDEDOR ========== -->
+            <a href="{% url 'pedidos:crear_vendedor' %}" class="btn btn-crear">
+                <i class="fas fa-user-plus me-2"></i>Nuevo Vendedor
+            </a>
+        </div>
+        <div class="card-body p-4">
+            <!-- Mensajes -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                        <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-circle{% else %}info-circle{% endif %} me-2"></i>
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Mostrar última contraseña generada -->
+            {% if ultima_password %}
+                <div class="alert alert-info" id="passwordAlert">
+                    <i class="fas fa-key me-2"></i>
+                    <strong>Última contraseña generada para "{{ ultimo_vendedor }}":</strong>
+                    <span class="password-display ms-2">{{ ultima_password }}</span>
+                    <button class="btn btn-sm btn-outline-primary ms-2" onclick="copiarPassword()">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary ms-1" onclick="ocultarPassword()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            {% endif %}
+
+            <div class="table-responsive">
+                <table class="table table-hover table-vendedores">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Vendedor</th>
+                            <th>Email</th>
+                            <th>Sucursal</th>
+                            <th>Estado</th>
+                            <th>Usuario</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for vendedor in vendedores %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>
+                                <strong>{{ vendedor.nombre }}</strong>
+                                {% if vendedor.user.is_superuser %}
+                                    <span class="badge-admin ms-1"><i class="fas fa-crown me-1"></i>Admin</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ vendedor.email|default:"-" }}</td>
+                            <td>{{ vendedor.sucursal.nombre }}</td>
+                            <td>
+                                {% if vendedor.activo %}
+                                    <span class="badge-activo"><i class="fas fa-check-circle me-1"></i>Activo</span>
+                                {% else %}
+                                    <span class="badge-inactivo"><i class="fas fa-times-circle me-1"></i>Inactivo</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if vendedor.user %}
+                                    <span class="badge-activo" style="background: #0f3460;">
+                                        <i class="fas fa-user-check me-1"></i>{{ vendedor.user.username }}
+                                    </span>
+                                {% else %}
+                                    <span class="badge-sin-usuario">
+                                        <i class="fas fa-user-plus me-1"></i>Sin usuario
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <!-- Ver -->
+                                    <button class="btn btn-info" onclick="verVendedor({{ vendedor.id }})" title="Ver detalles">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    
+                                    <!-- Resetear Password -->
+                                    <a href="{% url 'pedidos:resetear_password_vendedor' vendedor.id %}" class="btn btn-warning" title="Resetear contraseña">
+                                        <i class="fas fa-key"></i>
+                                    </a>
+                                    
+                                    <!-- Cambiar Password -->
+                                    <a href="{% url 'pedidos:cambiar_password_vendedor' vendedor.id %}" class="btn btn-primary" title="Cambiar contraseña">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    
+                                    <!-- Activar/Desactivar -->
+                                    <form method="post" action="{% url 'pedidos:desactivar_vendedor' vendedor.id %}" style="display:inline;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-{% if vendedor.activo %}danger{% else %}success{% endif %}" 
+                                                title="{% if vendedor.activo %}Desactivar{% else %}Activar{% endif %}">
+                                            <i class="fas fa-{% if vendedor.activo %}user-slash{% else %}user-check{% endif %}"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-5">
+                                <i class="fas fa-users fa-3x d-block mb-3" style="color: #d0d7e2;"></i>
+                                No hay vendedores registrados
+                                <br>
+                                <a href="{% url 'pedidos:crear_vendedor' %}" class="btn btn-success mt-3">
+                                    <i class="fas fa-user-plus me-2"></i>Crear Primer Vendedor
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Botones -->
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <div>
+                    <span class="text-muted small">
+                        Total: <strong>{{ vendedores|length }}</strong> vendedores
+                    </span>
+                </div>
+                <div>
+                    <a href="{% url 'pedidos:admin_panel' %}" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-arrow-left me-2"></i>Volver al Panel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== COPIAR CONTRASEÑA ==========
+    function copiarPassword() {
+        const text = document.querySelector('.password-display');
+        if (text) {
+            navigator.clipboard.writeText(text.textContent).then(() => {
+                alert('✅ Contraseña copiada al portapapeles');
+            }).catch(() => {
+                const range = document.createRange();
+                range.selectNode(text);
+                window.getSelection().removeAllRanges();
+                window.getSelection().addRange(range);
+                document.execCommand('copy');
+                alert('✅ Contraseña copiada al portapapeles');
+            });
+        }
+    }
+
+    function ocultarPassword() {
+        const alert = document.getElementById('passwordAlert');
+        if (alert) {
+            alert.style.transition = 'opacity 0.5s ease';
+            alert.style.opacity = '0';
+            setTimeout(() => { alert.style.display = 'none'; }, 500);
+        }
+    }
+
+    // ========== VER VENDEDOR ==========
+    function verVendedor(id) {
+        fetch(`/pedidos/api/vendedor/${id}/`)
+            .then(response => response.json())
+            .then(data => {
+                alert(
+                    `📋 DETALLES DEL VENDEDOR\n\n` +
+                    `Nombre: ${data.nombre}\n` +
+                    `Email: ${data.email}\n` +
+                    `Teléfono: ${data.telefono}\n` +
+                    `Sucursal: ${data.sucursal}\n` +
+                    `Usuario: ${data.username}\n` +
+                    `Estado: ${data.activo ? '✅ Activo' : '❌ Inactivo'}\n` +
+                    `Rol: ${data.es_admin ? '👑 Administrador' : '👤 Vendedor'}`
+                );
+            })
+            .catch(() => {
+                alert('❌ Error al obtener datos del vendedor');
+            });
+    }
+
+    // Ocultar mensaje de contraseña después de 30 segundos
+    setTimeout(() => {
+        const alertPassword = document.getElementById('passwordAlert');
+        if (alertPassword) {
+            alertPassword.style.transition = 'opacity 0.8s ease';
+            alertPassword.style.opacity = '0';
+            setTimeout(() => {
+                alertPassword.style.display = 'none';
+            }, 800);
+        }
+    }, 30000);
+</script>
+{% endblock %}
